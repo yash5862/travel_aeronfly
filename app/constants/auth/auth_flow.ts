@@ -1,0 +1,5 @@
+export const PASSWORD_RESET_USER_ID_KEY = 'password_reset_user_id'
+export const PASSWORD_RESET_EMAIL_VERIFIED_KEY = 'password_reset_email_verified'
+export const PASSWORD_RESET_PHONE_VERIFIED_KEY = 'password_reset_phone_verified'
+export const TOTP_CHALLENGE_USER_ID_KEY = 'totp_challenge_user_id'
+export const PROFILE_RECOVERY_CODES_SESSION_KEY = 'profile_recovery_codes'

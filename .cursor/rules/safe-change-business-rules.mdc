@@ -1,0 +1,20 @@
+---
+description: Safe-change + business-rule logging — money, permission, and schema edits must not silently break
+alwaysApply: true
+---
+
+# Safe change & business rules (Latrix Travel)
+
+Before changing **wallet debit, ticket status, reports, permissions, or schema**, read and follow:
+
+`.cursor/skills/latrix-travel/guides/safe-change-checklist.md`
+
+## Hard rules (agents)
+
+1. **Heal paths heal** — refresh / reconcile must complete the ticket and wallet side-effect, or leave an ops-visible stuck state. Never mark a booking ticketed while the wallet debit silently fails.
+2. **Log every business rule** you add or change under `docs/<domain>/business-logic/`.
+3. **Blast radius** — trace login, permission gates, wallet debit, ticket, cancel, refund, report, and export before cleaning up status helpers.
+4. **Closing note** on domain changes must list: rules touched, heal-path check, ops visibility, tests, docs updated.
+
+Wallet rules: `docs/wallet/debit-rules.md`
+Auth and role rules: `docs/auth/business-logic/session-and-roles.md`

@@ -1,0 +1,5 @@
+/**
+ * Design tokens entry — light/dark primitives + semantic aliases.
+ * Override brand colors at runtime via ThemeStyle (.env → Inertia).
+ */
+@import './tokens/index.css';

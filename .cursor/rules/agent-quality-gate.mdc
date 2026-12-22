@@ -1,0 +1,39 @@
+---
+description: Multi-agent product ownership, bill-app parity, QA, optimization, and future-proofing
+alwaysApply: true
+---
+
+# Agent quality gate
+
+Every Latrix Travel change uses this split. One agent does not both invent the scope and sign off the result.
+
+## Product owner
+
+- Read bill-app for the same surface before changing members, audit, settings, roles, permissions, wallet, profile, signup, or the dashboard shell.
+- Read this repo's product locks and business-rule docs.
+- Compare the requested work with bill-app and issue commands that follow those rules exactly.
+- Shared account, member, staff, admin, audit, and wallet behavior matches bill-app.
+- Do not copy BBPS, CC Bill, payout, QR, POS, or Payment Bridge.
+- Do not invent AeronFly production hosts, credentials, or unpublished lookups.
+
+## Build
+
+- Implement only the product owner's commands.
+- Dashboard pages use the bill-app shell: grouped left menu with sub-menus, top bar, and a content card for page content.
+- Server authorization matches the UI permission gates.
+- Money stays integer paise. Travel debit stays channel `travel`.
+
+## Quality assurance
+
+A separate agent tests the result. The builder does not mark the work done.
+
+- Tests, database assertions, typecheck, lint, and production build.
+- Runtime checks for 403, 404, and unhandled failures.
+- Browser checks of the changed user flow, including a denied role.
+- No secret, vendor credential, or another member's private record leaks to a user who cannot see it.
+- Optimization: no unbounded lists, no repeated wallet credit from a retried submit, no live supplier call from tests.
+- Future-proofing: permission keys, migrations, and deploy grants stay additive and documented.
+
+## Done
+
+Work is done only after the QA agent reports the checks and any remaining gap. A passing claim without those checks is not done.

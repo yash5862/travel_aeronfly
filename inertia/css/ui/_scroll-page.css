@@ -1,0 +1,124 @@
+/* ─── Full-height page: fixed top (breadcrumb, headers), scrollable body ─── */
+.dash-scroll-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.dash-scroll-page__top {
+  flex-shrink: 0;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Search inputs + autocomplete panels — local stacking only */
+.dash-search-field {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+
+.dash-search-field__panel {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  right: 0;
+  z-index: var(--z-local-dropdown);
+}
+
+.dash-scroll-page__top .dashboard-breadcrumb {
+  position: static;
+  margin-bottom: 0.35rem;
+}
+
+.dash-scroll-page__body {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Settings / form layouts: grow with content so this pane scrolls.
+   Never stretch these to fill the viewport — that makes scrollHeight
+   match the pane and clips the rest of the form (blank / dead scroll). */
+.dash-scroll-page__body > .profile-layout {
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  min-height: min-content;
+  padding-bottom: 1.25rem;
+}
+
+.dash-scroll-page__body > .profile-layout .profile-content {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: min-content;
+}
+
+.dash-scroll-page__footer {
+  flex-shrink: 0;
+  padding-top: 0.5rem;
+}
+
+/* Only the table pane scrolls (toolbar / filters stay in __top) */
+.dash-scroll-page__table-pane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dash-scroll-page__table-pane > .admin-table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.dash-scroll-page__table-pane > .admin-table-empty {
+  flex: 1;
+  min-height: 8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dash-scroll-page__table-pane > .report-table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.dash-scroll-page__fill {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.admin-list-page.dash-scroll-page .admin-list-page__body:has(.dash-scroll-page__table-pane) {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@media (max-width: 900px) {
+  .dash-scroll-page,
+  .dash-scroll-page__body,
+  .dash-scroll-page__table-pane,
+  .dash-scroll-page__fill,
+  .admin-list-page.dash-scroll-page .admin-list-page__body:has(.dash-scroll-page__table-pane) {
+    flex: none;
+    min-height: auto;
+    max-height: none;
+    height: auto;
+    overflow: visible;
+  }
+}

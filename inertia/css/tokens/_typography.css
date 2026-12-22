@@ -1,0 +1,13 @@
+/* Shared dashboard typography scale */
+:root {
+  --dash-fs-overline: 0.7rem;
+  --dash-fs-caption: 0.74rem;
+  --dash-fs-meta: 0.78rem;
+  --dash-fs-label: 0.82rem;
+  --dash-fs-btn-toolbar: 0.82rem;
+  --dash-fs-btn-inline: 0.76rem;
+  --dash-fs-btn: 0.88rem;
+  --dash-fs-body: 0.9rem;
+  --dash-fs-card-title: 1rem;
+  --dash-fs-title: 1.125rem;
+}

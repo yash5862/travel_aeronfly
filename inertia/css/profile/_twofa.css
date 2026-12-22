@@ -1,0 +1,264 @@
+/* ─── 2FA / TOTP setup ─── */
+.tpin-card {
+  max-width: 560px;
+}
+
+.tpin-steps {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 1rem;
+}
+
+.tpin-steps__item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.tpin-steps__number {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: var(--dash-border);
+  color: var(--dash-muted);
+  flex-shrink: 0;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.tpin-steps__label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--dash-muted);
+  transition: color 0.2s;
+}
+
+.tpin-steps__item--active .tpin-steps__number {
+  background: var(--dash-primary);
+  color: #fff;
+}
+
+.tpin-steps__item--active .tpin-steps__label {
+  color: var(--dash-text);
+  font-weight: 600;
+}
+
+.tpin-steps__line {
+  flex: 1;
+  height: 2px;
+  background: var(--dash-border);
+  margin: 0 0.5rem;
+}
+
+/* QR section */
+.tpin-qr-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.tpin-qr-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.tpin-qr-svg {
+  border-radius: 8px;
+}
+
+.tpin-qr-manual {
+  text-align: center;
+  width: 100%;
+}
+
+.tpin-qr-manual__label {
+  font-size: 0.72rem;
+  color: var(--dash-muted);
+  margin: 0 0 0.4rem;
+}
+
+.tpin-qr-manual__secret {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: min(100%, 28rem);
+  padding: 0.4rem 0.5rem 0.4rem 0.75rem;
+  background: var(--wl-muted-surface);
+  border: 1px dashed var(--dash-border);
+  border-radius: 6px;
+}
+
+.tpin-qr-manual__secret code {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--dash-text);
+  text-align: left;
+  word-break: break-all;
+}
+
+.tpin-qr-manual__info {
+  font-size: 0.65rem;
+  color: var(--dash-muted);
+  margin: 0.5rem 0 0;
+}
+
+/* Verify section */
+.tpin-verify-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 0;
+}
+
+.tpin-otp-input-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tpin-otp-input {
+  width: 180px;
+  height: 3rem;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: monospace;
+  letter-spacing: 0.3em;
+  border: 2px solid var(--dash-border);
+  border-radius: 8px;
+  background: var(--dash-surface);
+  color: var(--dash-text);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.tpin-otp-input:focus {
+  outline: none;
+  border-color: var(--dash-primary);
+  box-shadow: 0 0 0 3px var(--wl-primary-soft);
+}
+
+.tpin-otp-input::placeholder {
+  color: var(--dash-border);
+  letter-spacing: 0.2em;
+}
+
+.tpin-verify-check {
+  position: absolute;
+  right: -28px;
+  font-size: 1.1rem;
+  color: #15803d;
+  font-weight: 700;
+}
+
+.tpin-verify-hint {
+  font-size: 0.68rem;
+  color: var(--dash-muted);
+  margin: 0;
+}
+
+.tpin-disable-section {
+  gap: 0.65rem;
+}
+
+.tpin-disable-warning {
+  font-size: var(--dash-fs-label, 0.72rem);
+  color: var(--dash-muted);
+  margin: 0;
+}
+
+/* Recovery codes */
+.tpin-recovery-section {
+  padding: 0.25rem 0;
+}
+
+.recovery-codes-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+.recovery-codes-footer {
+  margin-top: 1rem;
+}
+
+.recovery-codes-footer .profile-form__actions {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.tpin-recovery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.35rem;
+}
+
+.tpin-recovery-code {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.55rem;
+  background: var(--wl-muted-surface);
+  border: 1px solid var(--dash-border);
+  border-radius: 5px;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    border-color 0.12s;
+}
+
+.tpin-recovery-code:hover {
+  border-color: var(--dash-primary);
+  background: var(--wl-primary-soft);
+}
+
+.tpin-recovery-code--copied {
+  border-color: #15803d;
+  background: #dcfce7;
+}
+
+.tpin-recovery-code__num {
+  font-size: 0.58rem;
+  color: var(--dash-muted);
+  min-width: 16px;
+}
+
+.tpin-recovery-code code {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--dash-text);
+  letter-spacing: 0.02em;
+}
+
+.tpin-recovery-code__check {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  color: #15803d;
+  font-weight: 700;
+}

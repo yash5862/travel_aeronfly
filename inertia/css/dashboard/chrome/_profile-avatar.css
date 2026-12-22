@@ -1,0 +1,38 @@
+/* ─── Profile avatar (shared across header + profile page) ─── */
+.profile-avatar {
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--wl-primary), var(--wl-primary-strong));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.profile-avatar--sm {
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.7rem;
+}
+
+.profile-avatar--md {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 0.85rem;
+}
+
+.profile-avatar--lg {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.1rem;
+}
+
+.profile-avatar--img {
+  background: none;
+}
+
+.dashboard-user-menu__logout-form {
+  margin: 0;
+}

@@ -1,0 +1,172 @@
+/* ─── Content (scroll container) ─── */
+.dashboard-content {
+  --dash-content-pad-x: 1.5rem;
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  /* clip (not hidden): no horizontal scrollport, so trackpad X cannot shove the page */
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  padding: 0 var(--dash-content-pad-x) 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Form / article pages: do not shrink children to the pane height.
+   Shrunk children make scrollHeight === clientHeight, so overflow-y never
+   scrolls and the rest of the form is clipped at the bottom. */
+.dashboard-content:not(:has(.report-page, .dash-scroll-page, .admin-list-page))
+  > * {
+  flex-shrink: 0;
+  min-height: min-content;
+}
+
+/* Full-height layouts: scroll inside table/list panes, not the shell */
+.dashboard-content:has(.report-page, .dash-scroll-page, .admin-list-page) {
+  overflow-y: hidden;
+  min-height: 0;
+}
+
+.dashboard-content > .report-page,
+.dashboard-content > .dash-scroll-page,
+.dashboard-content > .dash-scroll-page.error-page,
+.dashboard-content > .admin-list-page,
+.dashboard-content > .members-page:has(> .admin-list-page),
+.dashboard-content .admin-list-page,
+.dashboard-content .dash-scroll-page {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.dashboard-content > .members-page > .admin-list-page,
+.dashboard-content .members-page > .admin-list-page {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+@media (max-width: 900px) {
+  .dashboard-content,
+  .dashboard-content:has(.report-page, .dash-scroll-page, .admin-list-page) {
+    flex: 1 1 auto;
+    min-height: min-content;
+    overflow: visible;
+    overflow-x: clip;
+  }
+
+  .dashboard-content > .report-page,
+  .dashboard-content > .dash-scroll-page,
+  .dashboard-content > .admin-list-page,
+  .dashboard-content > .members-page,
+  .dashboard-content > .members-page:has(> .admin-list-page),
+  .dashboard-content .admin-list-page,
+  .dashboard-content .dash-scroll-page,
+  .dashboard-content .members-page > .admin-list-page {
+    flex: none;
+    min-height: auto;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+.dashboard-breadcrumb {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--dash-page-bg);
+  padding: 0.75rem 0 0.5rem;
+  margin: 0 0 0.35rem;
+}
+
+.dashboard-breadcrumb__list {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--dash-fs-body, 0.8rem);
+}
+
+.dashboard-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.dashboard-breadcrumb__chevron {
+  color: var(--dash-muted);
+  margin: 0 0.3rem;
+  font-size: var(--dash-fs-caption, 0.65rem);
+  font-weight: 400;
+  opacity: 0.6;
+  user-select: none;
+}
+
+.dashboard-breadcrumb__sep {
+  color: var(--dash-muted);
+  margin: 0 0.25rem;
+  flex-shrink: 0;
+  opacity: 0.4;
+}
+
+.dashboard-breadcrumb__home-icon {
+  flex-shrink: 0;
+  margin-right: 0.25rem;
+}
+
+/* Clickable parent — clearly interactive */
+.dashboard-breadcrumb__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  color: var(--dash-muted);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.12rem 0.3rem;
+  border-radius: 4px;
+  transition:
+    color 0.15s,
+    background 0.15s;
+  cursor: pointer;
+}
+
+.dashboard-breadcrumb__link:hover {
+  color: var(--dash-primary);
+  background: var(--wl-primary-soft);
+}
+
+/* Non-clickable / disabled intermediate — clearly not interactive */
+.dashboard-breadcrumb__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  color: var(--dash-muted);
+  font-weight: 400;
+  padding: 0.12rem 0.3rem;
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Current page — clearly "you are here" */
+.dashboard-breadcrumb__current {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  color: var(--dash-text);
+  font-weight: 600;
+  padding: 0;
+  cursor: default;
+}
+
+/* Inline trail — form/content pages; sticky when the shell scrolls */
+.dashboard-breadcrumb--subtle {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--dash-page-bg);
+  padding: 0.5rem 0 0.65rem;
+  margin: 0 0 0.35rem;
+}

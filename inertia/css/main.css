@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+@import './theme.css';
+@import './dashboard/_theme-toggle.css';
+
+@source '../**/*.{tsx,ts}';
+
+@theme {
+  --color-primary: var(--wl-primary);
+  --color-primary-strong: var(--wl-primary-strong);
+  --color-primary-soft: var(--wl-primary-soft);
+  --color-surface: var(--wl-surface);
+  --color-surface-muted: var(--wl-muted-surface);
+  --color-surface-subtle: var(--wl-page-bg);
+  --color-border: var(--wl-border);
+  --color-border-accent: var(--wl-accent-border);
+  --color-text: var(--wl-text);
+  --color-text-muted: var(--wl-text-muted);
+  --color-text-soft: var(--wl-ink-soft);
+  --color-danger: #dc2626;
+  --color-danger-soft: #fee2e2;
+  --color-success: #16a34a;
+  --color-success-soft: #dcfce7;
+  --color-warning: #ca8a04;
+  --color-warning-soft: #fef9c3;
+  --color-info: var(--wl-primary);
+  --color-info-soft: var(--wl-primary-soft);
+  --shadow-hover: 0 4px 12px rgb(59 130 246 / 0.15);
+  --shadow-panel: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+
+.poppins-regular {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.poppins-medium {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.poppins-semibold {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.poppins-bold {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.poppins-extrabold {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-style: normal;
+}
+

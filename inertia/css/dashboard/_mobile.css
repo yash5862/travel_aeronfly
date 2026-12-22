@@ -1,0 +1,176 @@
+/* ─── Mobile sidebar drawer ─── */
+.dashboard-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  top: var(--dash-topbar-h);
+  z-index: var(--z-mobile-nav-backdrop);
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: rgb(15 23 42 / 0.45);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.dashboard-sidebar-backdrop--visible {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 900px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: clip;
+    overflow-y: auto;
+  }
+
+  .dashboard-topbar__menu {
+    display: flex;
+  }
+
+  .dashboard-topbar__start {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+    max-width: calc(100% - 12rem);
+  }
+
+  .dashboard-shell {
+    flex-direction: row;
+    position: relative;
+    height: auto;
+    min-height: calc(100dvh - var(--dash-topbar-h));
+    align-items: flex-start;
+  }
+
+  .dashboard-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: auto;
+    min-height: calc(100dvh - var(--dash-topbar-h));
+    overflow: visible;
+  }
+
+  .dashboard-content,
+  .dashboard-content:has(.report-page, .dash-scroll-page, .admin-list-page) {
+    flex: 1 1 auto;
+    min-height: min-content;
+    overflow: visible;
+    overflow-x: clip;
+  }
+
+  /* Document flow on phones — do not keep desktop inner-scroll traps */
+  .dashboard-content > .report-page,
+  .dashboard-content .admin-list-page,
+  .dashboard-content .dash-scroll-page,
+  .dashboard-content .dash-scroll-page__body,
+  .dashboard-content .admin-list-page__body {
+    flex: none;
+    min-height: auto;
+    max-height: none;
+    height: auto;
+    overflow: visible;
+  }
+
+  .dashboard-sidebar {
+    position: fixed;
+    top: var(--dash-topbar-h);
+    left: 0;
+    bottom: 0;
+    z-index: var(--z-mobile-nav);
+    width: min(18rem, 88vw);
+    max-width: var(--dash-sidebar-w);
+    height: auto;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: none;
+    border-right: 1px solid var(--dash-border);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .dashboard-sidebar--open {
+    transform: translateX(0);
+    box-shadow: 4px 0 24px rgb(0 0 0 / 0.18);
+  }
+
+  .dashboard-nav {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    width: 100%;
+    padding: 0.5rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dashboard-nav details {
+    width: 100%;
+  }
+
+  .dashboard-topbar__right {
+    padding: 0 0.65rem;
+  }
+
+  .dashboard-topbar__balances {
+    display: none;
+  }
+}
+
+@media (min-width: 901px) {
+  .dashboard-sidebar-backdrop {
+    display: none !important;
+  }
+
+  .dashboard-topbar__menu {
+    display: none !important;
+  }
+
+  .dashboard-topbar__start {
+    width: var(--dash-sidebar-w);
+    flex: 0 0 var(--dash-sidebar-w);
+    padding-left: 0;
+  }
+
+  .dashboard-topbar__brand {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-topbar {
+    min-height: var(--dash-topbar-h);
+    height: auto;
+    flex-wrap: nowrap;
+    padding: 0;
+    gap: 0;
+  }
+
+  .dashboard-topbar__start {
+    max-width: 55%;
+    border-right: 1px solid var(--dash-border);
+  }
+
+  .dashboard-topbar__right {
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 0;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .dashboard-actions {
+    flex-direction: column;
+  }
+
+  .dashboard-action-btn {
+    width: 100%;
+  }
+}

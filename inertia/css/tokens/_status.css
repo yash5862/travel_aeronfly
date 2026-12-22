@@ -1,0 +1,26 @@
+/* Semantic status / badge colors — work in light and dark */
+:root {
+  --wl-status-success-bg: #dcfce7;
+  --wl-status-success-text: #15803d;
+  --wl-status-warning-bg: #fef3c7;
+  --wl-status-warning-text: #92400e;
+  --wl-status-info-bg: #dbeafe;
+  --wl-status-info-text: #1d4ed8;
+  --wl-status-danger-bg: #fee2e2;
+  --wl-status-danger-text: #dc2626;
+  --wl-status-neutral-bg: var(--wl-muted-surface);
+  --wl-status-neutral-text: var(--wl-text-muted);
+}
+
+:root[data-color-scheme='dark'] {
+  --wl-status-success-bg: color-mix(in srgb, var(--wl-success) 22%, var(--wl-surface));
+  --wl-status-success-text: #86efac;
+  --wl-status-warning-bg: color-mix(in srgb, var(--wl-warning) 22%, var(--wl-surface));
+  --wl-status-warning-text: #fcd34d;
+  --wl-status-info-bg: color-mix(in srgb, var(--wl-primary) 22%, var(--wl-surface));
+  --wl-status-info-text: #93c5fd;
+  --wl-status-danger-bg: color-mix(in srgb, var(--wl-danger) 22%, var(--wl-surface));
+  --wl-status-danger-text: #fca5a5;
+  --wl-status-neutral-bg: var(--wl-muted-surface);
+  --wl-status-neutral-text: var(--wl-text-muted);
+}

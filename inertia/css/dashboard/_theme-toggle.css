@@ -1,0 +1,41 @@
+.dashboard-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  border: 1px solid var(--dash-border);
+  border-radius: 8px;
+  background: var(--wl-muted-surface);
+  color: var(--dash-text);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.dashboard-theme-toggle:hover {
+  background: var(--dash-btn-secondary-hover-bg);
+  border-color: color-mix(in srgb, var(--wl-primary) 50%, var(--dash-border));
+  color: color-mix(in srgb, var(--wl-primary) 55%, var(--dash-text));
+}
+
+.dashboard-theme-toggle:focus-visible {
+  outline: 2px solid var(--dash-primary);
+  outline-offset: 2px;
+}
+
+.dashboard-theme-toggle__icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.dashboard-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}

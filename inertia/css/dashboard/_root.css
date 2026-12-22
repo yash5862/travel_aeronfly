@@ -1,0 +1,32 @@
+/* Dashboard shell — maps layout tokens to white-label variables */
+.dashboard-root {
+  --dash-primary: var(--wl-primary);
+  --dash-primary-hover: var(--wl-primary-strong);
+  --dash-surface: var(--wl-surface);
+  --dash-page-bg: var(--wl-page-bg);
+  --dash-border: var(--wl-border);
+  --dash-text: var(--wl-text);
+  --dash-muted: var(--wl-text-muted);
+  --dash-sidebar-w: 264px;
+  --dash-topbar-h: 80px;
+  --dash-radius: var(--wl-radius);
+  --dash-shadow: var(--wl-shadow);
+  /* Typography scale — profile forms are canonical; reuse everywhere in dashboard */
+  --dash-fs-overline: 0.62rem; /* uppercase filter / table headers */
+  --dash-fs-caption: 0.65rem; /* hints, permission descriptions */
+  --dash-fs-meta: 0.68rem; /* badges, validation errors */
+  --dash-fs-label: 0.72rem; /* field labels, subtitles, info bar */
+  --dash-fs-btn-toolbar: 0.72rem; /* filter bar & list header buttons */
+  --dash-fs-btn-inline: 0.68rem; /* compact row actions */
+  --dash-fs-btn: 0.78rem; /* form primary / secondary buttons */
+  --dash-fs-body: 0.8rem; /* inputs, selects, table body */
+  --dash-fs-card-title: 0.9rem; /* profile-card / form card titles */
+  --dash-fs-title: 1rem; /* page titles (reports, admin lists) */
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--dash-page-bg);
+  color: var(--dash-text);
+  font-family: var(--wl-font);
+  font-size: var(--dash-fs-body);
+  line-height: 1.5;
+}

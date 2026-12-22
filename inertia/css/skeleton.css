@@ -1,0 +1,91 @@
+/* ─── Skeleton animation ─── */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-bone {
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--dash-border) 25%,
+    var(--wl-muted-surface, #f0f0f0) 50%,
+    var(--dash-border) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-bone--xs {
+  height: 8px;
+  width: 50%;
+  margin-top: 4px;
+}
+
+.skeleton-bone--sm {
+  height: 10px;
+  width: 70%;
+  margin-top: 4px;
+}
+
+.skeleton-bone--md {
+  height: 12px;
+  width: 85%;
+  margin-top: 4px;
+}
+
+.skeleton-bone--lg {
+  height: 14px;
+  width: 60%;
+  margin-top: 4px;
+}
+
+.skeleton-bone--full {
+  height: 10px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.skeleton-bone--badge {
+  height: 20px;
+  width: 54px;
+  border-radius: 4px;
+}
+
+.skeleton-bone--btn {
+  height: 30px;
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 6px;
+}
+
+.skeleton-bone--circle {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ─── Table row skeleton ─── */
+.skeleton-row td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--dash-border);
+  vertical-align: top;
+}
+
+.skeleton-row--compact td {
+  padding: 0.35rem 0.6rem;
+  vertical-align: middle;
+}
+
+.skeleton-row--compact .skeleton-bone--md {
+  height: 1.45rem;
+  width: 60%;
+  margin-top: 0;
+  border-radius: 5px;
+}
+

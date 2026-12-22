@@ -1,0 +1,108 @@
+/* ─── Members section ─── */
+
+/*
+ * Members view toggle (List = primary, Tree = success).
+ */
+
+.members-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+/*
+ * List/tree: fill the shell and scroll inside admin-list-page panes.
+ * Create/edit forms must NOT use flex:1 + min-height:0 + overflow:auto —
+ * that nests a second scrollport inside .dashboard-content and crops when
+ * content height changes (toggles, validation, short sections).
+ */
+.members-page:has(> .admin-list-page) {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Create/edit: content-sized; .dashboard-content is the only scroller */
+.members-page:not(:has(> .admin-list-page)) {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: min-content;
+  overflow: visible;
+}
+
+.members-page:not(:has(> .admin-list-page)) > * {
+  flex-shrink: 0;
+}
+
+.members-page > .admin-list-page {
+  flex: 1;
+  min-height: 0;
+}
+
+.members-page .members-toolbar {
+  margin-bottom: 0;
+}
+
+/* Tree page — compact page breadcrumb only; search lives on canvas */
+.members-page--tree .dash-scroll-page__top {
+  padding: 0.25rem 0 0.35rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid var(--dash-border);
+}
+
+.members-page--tree .dash-scroll-page__top .dashboard-breadcrumb {
+  padding: 0;
+  margin-bottom: 0;
+  background: transparent;
+}
+
+.members-page--tree .admin-list-page__header {
+  display: none;
+}
+
+.members-page--tree .members-tree-container {
+  border: none;
+  background: transparent;
+  border-radius: 0;
+}
+
+/* Toolbar + tree search stay above tree body so dropdowns overlap scope filters */
+.members-page .admin-list-page.dash-scroll-page .dash-scroll-page__top {
+  position: relative;
+  isolation: isolate;
+  z-index: var(--z-sticky);
+}
+
+.members-page
+  .members-view-toggle__btn:not(.members-view-toggle__btn--active-list):not(
+    .members-view-toggle__btn--active-tree
+  ) {
+  background: var(--dash-page-bg);
+  color: var(--dash-text);
+}
+
+.members-page .members-view-toggle__btn--active-list {
+  background: var(--dash-primary);
+  color: #fff;
+}
+
+.members-page .members-view-toggle__btn--active-tree {
+  background: var(--wl-success, #16a34a);
+  color: #fff;
+}
+
+.members-page .members-view-toggle__btn--active-tree:hover {
+  background: var(--wl-success-strong, #15803d);
+}
+
+.members-page .members-view-toggle__btn:not(.members-view-toggle__btn--active-list):hover {
+  background: var(--wl-primary-soft);
+  color: var(--dash-primary);
+}
+
+.members-page
+  .members-view-toggle__btn:not(.members-view-toggle__btn--active-tree):nth-child(2):hover {
+  background: #dcfce7;
+  color: #15803d;
+}

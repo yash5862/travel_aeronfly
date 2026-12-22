@@ -1,0 +1,177 @@
+/* ─── Admin table (report look, compact rows, natural height) ─── */
+.admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius, 8px);
+  background: var(--dash-surface);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--dash-fs-body, 0.8rem);
+}
+
+.admin-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.admin-table th {
+  background: var(--dash-page-bg);
+  color: var(--dash-muted);
+  font-weight: 600;
+  font-size: var(--dash-fs-overline, 0.7rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  border-bottom: 1px solid var(--dash-border);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 0.42rem 0.7rem;
+  border-bottom: 1px solid var(--dash-border);
+  vertical-align: middle;
+  line-height: 1.35;
+}
+
+.admin-table tbody tr:hover {
+  background: var(--wl-primary-soft);
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.admin-table-empty {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--dash-muted);
+  font-size: var(--dash-fs-label, 0.72rem);
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius, 8px);
+  background: var(--dash-surface);
+}
+
+/* ─── Compact toolbar buttons (report filter bar scale) ─── */
+.dash-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 1.9rem;
+  padding: 0 0.6rem;
+  border-radius: 5px;
+  font: inherit;
+  font-size: var(--dash-fs-btn-toolbar, 0.72rem);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  border: none;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+.dash-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dash-btn--primary {
+  background: var(--dash-primary);
+  color: #fff;
+}
+
+.dash-btn--primary:hover:not(:disabled) {
+  background: var(--dash-primary-hover);
+}
+
+.dash-btn--secondary {
+  background: var(--dash-btn-secondary-bg);
+  color: var(--dash-text);
+  border: 1px solid var(--dash-border);
+}
+
+.dash-btn--secondary:hover:not(:disabled) {
+  background: var(--dash-btn-secondary-hover-bg);
+  border-color: var(--dash-primary);
+  color: var(--dash-primary);
+}
+
+.dash-btn--downline {
+  background: var(--wl-downline, #ea580c);
+  color: #fff;
+  border: none;
+}
+
+.dash-btn--downline:hover:not(:disabled) {
+  background: var(--wl-downline-strong, #c2410c);
+}
+
+.dash-btn--danger {
+  background: #dc2626;
+  color: #fff;
+}
+
+.dash-btn--danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+/* Inline table actions — tighter than toolbar sm */
+.dash-btn--xs {
+  height: 1.45rem;
+  padding: 0 0.4rem;
+  border-radius: 4px;
+  font-size: var(--dash-fs-btn-inline, 0.68rem);
+  font-weight: 500;
+  gap: 0.15rem;
+}
+
+.dash-btn--soft {
+  background: var(--dash-btn-soft-bg);
+  border: 1px solid var(--dash-btn-soft-border);
+  color: var(--dash-primary);
+}
+
+.dash-btn--soft:hover:not(:disabled) {
+  background: var(--dash-btn-soft-hover-bg);
+  border-color: var(--dash-btn-soft-hover-border);
+  color: var(--dash-primary);
+}
+
+.dash-table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.25rem;
+  max-width: 160px;
+}
+
+.admin-list-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: auto;
+}
+
+.admin-list-page__actions a,
+.dash-table-actions a {
+  display: inline-flex;
+  text-decoration: none;
+}

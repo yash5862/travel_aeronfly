@@ -1,0 +1,324 @@
+/**
+ * Dark-mode interaction fixes — buttons, dialogs, drawers, hovers.
+ * Loaded after semantic tokens; only active when data-color-scheme=dark.
+ */
+:root[data-color-scheme='dark'] {
+  /* Overlay scrims */
+  .wallet-modal-overlay,
+  .wallet-txn-detail-overlay,
+  .member-drawer-overlay,
+  .base-drawer-overlay {
+    background: var(--wl-overlay-backdrop);
+  }
+
+  .dash-confirm-overlay {
+    background: var(--wl-overlay-backdrop);
+  }
+
+  /* Secondary / soft buttons */
+  .dash-btn--secondary {
+    background: var(--dash-btn-secondary-bg);
+    border-color: var(--dash-border);
+    color: var(--dash-text);
+  }
+
+  .dash-btn--secondary:hover:not(:disabled) {
+    background: var(--dash-btn-secondary-hover-bg);
+    border-color: color-mix(in srgb, var(--wl-primary) 50%, var(--wl-border));
+    color: color-mix(in srgb, var(--wl-primary) 55%, var(--dash-text));
+  }
+
+  .dash-btn--soft {
+    background: var(--dash-btn-soft-bg);
+    border-color: var(--dash-btn-soft-border);
+    color: color-mix(in srgb, var(--wl-primary) 65%, var(--dash-text));
+  }
+
+  .dash-btn--soft:hover:not(:disabled) {
+    background: var(--dash-btn-soft-hover-bg);
+    border-color: var(--dash-btn-soft-hover-border);
+    color: var(--dash-text);
+  }
+
+  /* Modal / dialog close (×) */
+  .wallet-modal__close,
+  .wallet-txn-detail__close,
+  .member-edit-modal__close {
+    color: var(--dash-close-color);
+  }
+
+  .wallet-modal__close:hover,
+  .wallet-txn-detail__close:hover,
+  .member-edit-modal__close:hover {
+    color: var(--dash-close-hover);
+  }
+
+  /* Floating drawer close (circle) */
+  .member-drawer__close:hover,
+  .base-drawer__close:hover {
+    color: var(--dash-close-hover);
+    border-color: color-mix(in srgb, var(--wl-primary) 48%, var(--wl-border));
+    background: color-mix(in srgb, var(--wl-primary) 18%, var(--wl-surface));
+    box-shadow: var(--dash-shadow);
+  }
+
+  /* Wallet / txn dialog chrome */
+  .wallet-modal__header,
+  .wallet-txn-detail__header,
+  .wallet-modal__footer,
+  .wallet-txn-detail__footer {
+    border-color: var(--dash-divider);
+  }
+
+  .wallet-modal__header h4,
+  .wallet-txn-detail__header h4,
+  .wallet-txn-detail__party-title,
+  .wallet-txn-detail__label,
+  .wallet-txn-detail__amount,
+  .wallet-txn-detail__value,
+  .wallet-modal__input,
+  .wallet-balance-rows__value {
+    color: var(--dash-text);
+  }
+
+  .wallet-txn-detail__type-row {
+    border-color: var(--dash-divider);
+  }
+
+  .wallet-modal__header-meta,
+  .wallet-modal__hint,
+  .wallet-modal__label,
+  .wallet-balance-rows__label,
+  .wallet-balance-rows__item--muted .wallet-balance-rows__value {
+    color: var(--dash-muted);
+  }
+
+  .wallet-modal__input {
+    background: var(--dash-input-bg);
+    border-color: var(--dash-input-border);
+  }
+
+  .wallet-modal__input:focus {
+    border-color: var(--dash-primary);
+    box-shadow: 0 0 0 3px var(--dash-focus-ring);
+  }
+
+  .wallet-mini-balances__item--available {
+    background: var(--dash-success-tint-bg);
+    border-color: var(--dash-success-tint-border);
+  }
+
+  .wallet-mini-balances__item--available .wallet-mini-balances__value {
+    color: var(--dash-success-tint-text);
+  }
+
+  .wallet-mini-balances__item--locked {
+    background: var(--dash-danger-tint-bg);
+    border-color: var(--dash-danger-tint-border);
+  }
+
+  .wallet-mini-balances__item--locked .wallet-mini-balances__value {
+    color: var(--dash-danger-tint-text);
+  }
+
+  .wallet-txn-detail__external-link {
+    background: var(--dash-info-tint-bg);
+    border-color: var(--dash-info-tint-border);
+  }
+
+  .wallet-txn-detail__external-link:hover {
+    background: color-mix(in srgb, var(--wl-primary) 22%, var(--wl-surface));
+    border-color: color-mix(in srgb, var(--wl-primary) 45%, var(--wl-border));
+    color: var(--wl-status-info-text);
+  }
+
+  /* Permission drawer */
+  .perm-drawer__section--extra .perm-drawer__section-title {
+    color: var(--dash-accent-purple-text);
+  }
+
+  .perm-drawer__section--denied .perm-drawer__section-title {
+    color: var(--dash-accent-amber-text);
+  }
+
+  .perm-drawer__section--role .perm-drawer__section-title {
+    color: color-mix(in srgb, var(--wl-primary) 70%, #e8edf4);
+  }
+
+  .perm-drawer__tab:hover {
+    background: var(--dash-btn-secondary-hover-bg);
+    color: var(--dash-text);
+  }
+
+  .perm-drawer-item__remove:hover,
+  .perm-drawer__restore-btn:hover {
+    background: var(--dash-danger-tint-bg);
+    color: var(--dash-danger-tint-text);
+    border-color: var(--dash-danger-tint-border);
+  }
+
+  .perm-drawer__add-btn:hover {
+    background: var(--dash-btn-soft-hover-bg);
+  }
+
+  .perm-drawer-item--overlap {
+    background: var(--dash-warning-tint-bg);
+    border-color: var(--dash-warning-tint-border);
+  }
+
+  .perm-drawer-item__overlap-badge {
+    color: var(--dash-accent-amber-text);
+  }
+
+  /* Wallet action tabs */
+  .wallet-action-tabs__btn {
+    background: var(--dash-surface);
+    color: var(--dash-muted);
+  }
+
+  .wallet-action-tabs__btn--transfer,
+  .wallet-action-tabs__btn--unlock {
+    border-color: var(--dash-success-tint-border);
+    color: var(--dash-success-tint-text);
+  }
+
+  .wallet-action-tabs__btn--transfer.wallet-action-tabs__btn--active,
+  .wallet-action-tabs__btn--unlock.wallet-action-tabs__btn--active {
+    background: var(--dash-success-tint-bg);
+    border-color: color-mix(in srgb, var(--wl-success) 55%, var(--wl-border));
+    color: var(--dash-success-tint-text);
+  }
+
+  .wallet-action-tabs__btn--revert {
+    border-color: var(--dash-warning-tint-border);
+    color: var(--dash-warning-tint-text);
+  }
+
+  .wallet-action-tabs__btn--revert.wallet-action-tabs__btn--active {
+    background: var(--dash-warning-tint-bg);
+    border-color: color-mix(in srgb, var(--wl-warning) 55%, var(--wl-border));
+    color: var(--dash-warning-tint-text);
+  }
+
+  .wallet-action-tabs__btn--lock {
+    border-color: var(--dash-danger-tint-border);
+    color: var(--dash-danger-tint-text);
+  }
+
+  .wallet-action-tabs__btn--lock.wallet-action-tabs__btn--active {
+    background: var(--dash-danger-tint-bg);
+    border-color: color-mix(in srgb, var(--wl-danger) 55%, var(--wl-border));
+    color: var(--dash-danger-tint-text);
+  }
+
+  /* Admin form permission groups */
+  .perm-group__header {
+    background: var(--dash-surface-inset);
+  }
+
+  .perm-group__count {
+    background: var(--dash-chip-bg);
+    color: var(--dash-muted);
+  }
+
+  .perm-item:hover {
+    background: var(--dash-btn-secondary-hover-bg);
+  }
+
+  /* Tables & list rows */
+  .admin-table tbody tr:hover {
+    background: var(--dash-table-row-hover);
+  }
+
+  .member-drawer__row:hover,
+  .member-drawer__child-row:hover {
+    background: var(--dash-table-row-hover);
+  }
+
+  /* Confirm / modal panels */
+  .dash-confirm {
+    background: var(--dash-overlay-surface);
+    border-color: var(--dash-border);
+    box-shadow: var(--dash-shadow);
+  }
+
+  .dash-confirm__title,
+  .dash-confirm__field-label,
+  .dash-confirm__textarea,
+  .dash-confirm__checkbox-option {
+    color: var(--dash-text);
+  }
+
+  .dash-confirm__textarea {
+    background: var(--dash-input-bg);
+    border-color: var(--dash-input-border);
+  }
+
+  /* Drawer headers */
+  .base-drawer__header,
+  .base-drawer__footer {
+    background: var(--dash-surface-inset);
+  }
+
+  .perm-drawer__title,
+  .perm-picker__title,
+  .base-drawer__header h1,
+  .base-drawer__header h2,
+  .base-drawer__header h3,
+  .base-drawer__title {
+    color: var(--dash-text);
+  }
+
+  /* Header profile menu */
+  .dashboard-user-menu__panel {
+    background: var(--dash-overlay-surface);
+    box-shadow: var(--dash-shadow);
+  }
+
+  .dashboard-user-menu__name,
+  .dashboard-user-menu__email {
+    color: var(--dash-text);
+  }
+
+  .dashboard-user-menu__email {
+    color: var(--dash-muted);
+  }
+
+  .dashboard-user-menu__item,
+  .dashboard-user-menu__item--danger {
+    color: var(--dash-text);
+  }
+
+  .dashboard-user-menu__item:hover {
+    background: var(--dash-btn-secondary-hover-bg);
+    color: var(--dash-text);
+  }
+
+  .dashboard-user-menu__item--danger:hover {
+    background: var(--dash-danger-tint-bg);
+    color: var(--dash-danger-tint-text);
+  }
+
+  .dashboard-user-menu__item-icon {
+    color: var(--dash-muted);
+  }
+
+  .dashboard-user-menu__item:hover .dashboard-user-menu__item-icon {
+    color: color-mix(in srgb, var(--wl-primary) 55%, var(--dash-text));
+  }
+
+  .dashboard-user-menu__item--danger:hover .dashboard-user-menu__item-icon {
+    color: var(--dash-danger-tint-text);
+  }
+
+  /* Header chrome — theme toggle, wallet, load balance */
+  .dashboard-theme-toggle:hover,
+  .wallet-popup-trigger:hover,
+  .dashboard-load-balance-trigger:hover,
+  .dashboard-topbar__menu:hover {
+    background: var(--dash-btn-secondary-hover-bg);
+    color: var(--dash-text);
+    border-color: color-mix(in srgb, var(--wl-primary) 50%, var(--wl-border));
+    box-shadow: none;
+  }
+}

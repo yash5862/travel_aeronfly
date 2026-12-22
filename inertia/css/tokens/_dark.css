@@ -1,0 +1,53 @@
+/**
+ * Dark theme primitives — toggled via data-color-scheme on <html>.
+ * Slightly lifted surfaces (less “pitch black”) for long dashboard sessions.
+ */
+:root[data-color-scheme='dark'] {
+  color-scheme: dark;
+
+  --wl-text: #e8edf4;
+  --wl-text-muted: #9fb0c5;
+  --wl-border: #3d4f66;
+  --wl-primary-soft: color-mix(in srgb, var(--wl-primary) 22%, var(--wl-surface));
+  --wl-surface: #1f2a3d;
+  --wl-page-bg: #141c2e;
+  --wl-muted-surface: #1a2438;
+  --wl-accent-border: color-mix(in srgb, var(--wl-primary) 42%, var(--wl-border));
+  --wl-ink: #f1f5f9;
+  --wl-ink-soft: #cbd5e1;
+  --wl-shadow: 0 1px 3px rgb(0 0 0 / 0.32);
+  --wl-shadow-hover: 0 4px 14px rgb(0 0 0 / 0.38);
+
+  --wl-danger-soft: color-mix(in srgb, var(--wl-danger) 18%, var(--wl-surface));
+  --wl-warning-soft: color-mix(in srgb, var(--wl-warning) 18%, var(--wl-surface));
+
+  --wl-overlay-backdrop: rgb(8 15 30 / 0.68);
+  --wl-elevated-surface: #283447;
+
+  --dash-shadow: 0 8px 28px rgb(0 0 0 / 0.38);
+
+  /* Interaction aliases (dark-tuned) */
+  --dash-close-color: #8fa3bb;
+  --dash-close-hover: #e8edf4;
+  --dash-btn-secondary-bg: var(--wl-muted-surface);
+  --dash-btn-secondary-hover-bg: color-mix(in srgb, var(--wl-primary) 20%, var(--wl-surface));
+  --dash-btn-soft-bg: color-mix(in srgb, var(--wl-primary) 16%, var(--wl-surface));
+  --dash-btn-soft-border: color-mix(in srgb, var(--wl-primary) 38%, var(--wl-border));
+  --dash-btn-soft-hover-bg: color-mix(in srgb, var(--wl-primary) 28%, var(--wl-surface));
+  --dash-accent-purple-text: #c4b5fd;
+  --dash-accent-amber-text: #fcd34d;
+  --dash-success-tint-text: #86efac;
+  --dash-danger-tint-text: #fca5a5;
+  --dash-warning-tint-text: #fdba74;
+
+  /* Stronger tinted surfaces for readable status blocks on dark cards */
+  --dash-success-tint-bg: color-mix(in srgb, var(--wl-success) 18%, var(--wl-surface));
+  --dash-success-tint-border: color-mix(in srgb, var(--wl-success) 40%, var(--wl-border));
+  --dash-danger-tint-bg: color-mix(in srgb, var(--wl-danger) 18%, var(--wl-surface));
+  --dash-danger-tint-border: color-mix(in srgb, var(--wl-danger) 40%, var(--wl-border));
+  --dash-warning-tint-bg: color-mix(in srgb, var(--wl-warning) 18%, var(--wl-surface));
+  --dash-warning-tint-border: color-mix(in srgb, var(--wl-warning) 40%, var(--wl-border));
+
+  --dash-nav-parent-active-bg: color-mix(in srgb, var(--wl-primary) 26%, var(--wl-surface));
+  --dash-nav-parent-active-text: var(--wl-text);
+}

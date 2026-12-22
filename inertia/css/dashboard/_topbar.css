@@ -1,0 +1,110 @@
+/* ─── Topbar (full-width, sticky above everything) ─── */
+.dashboard-topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-topbar);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: var(--dash-topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  background: var(--dash-surface);
+  border-bottom: 1px solid var(--dash-border);
+}
+
+.dashboard-topbar__start {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding-left: 0.5rem;
+  box-sizing: border-box;
+  border-right: 1px solid var(--dash-border);
+}
+
+.dashboard-topbar__menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dash-text);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.dashboard-topbar__menu:hover {
+  background: var(--dash-btn-secondary-hover-bg);
+  color: var(--dash-text);
+}
+
+.dashboard-topbar__menu:focus-visible {
+  outline: 2px solid var(--dash-primary);
+  outline-offset: 2px;
+}
+
+.dashboard-topbar__brand {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0.75rem 0 0.25rem;
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.dashboard-topbar__brand-logo {
+  display: block;
+  max-width: 75%;
+  max-height: calc(var(--dash-topbar-h) - 14px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.dashboard-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+  padding: 0 1rem;
+}
+
+.dashboard-topbar__balances {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dashboard-topbar__user {
+  position: relative;
+  z-index: var(--z-topbar-menu);
+  flex-shrink: 0;
+}
+
+.dashboard-balance__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--dash-primary);
+  flex-shrink: 0;
+}
+
+.dashboard-balance__suffix {
+  font-weight: 400;
+  color: var(--dash-muted);
+  font-size: 0.75rem;
+}

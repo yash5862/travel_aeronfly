@@ -1,0 +1,63 @@
+/**
+ * Thin scrollbars — consistent across dashboard scroll regions (light + dark).
+ * Firefox: scrollbar-width / scrollbar-color
+ * WebKit: ::-webkit-scrollbar-*
+ */
+:root {
+  --dash-scrollbar-size: 6px;
+  --dash-scrollbar-track: transparent;
+  --dash-scrollbar-thumb: color-mix(in srgb, var(--wl-text-muted) 42%, var(--wl-border));
+  --dash-scrollbar-thumb-hover: color-mix(in srgb, var(--wl-text-muted) 62%, var(--wl-border));
+}
+
+:root[data-color-scheme='dark'] {
+  --dash-scrollbar-thumb: color-mix(in srgb, var(--wl-text-muted) 36%, var(--wl-surface));
+  --dash-scrollbar-thumb-hover: color-mix(in srgb, var(--wl-text-muted) 52%, var(--wl-surface));
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dash-scrollbar-thumb) var(--dash-scrollbar-track);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--dash-scrollbar-thumb) var(--dash-scrollbar-track);
+}
+
+/* WebKit (Chrome, Safari, Edge) */
+*::-webkit-scrollbar {
+  width: var(--dash-scrollbar-size);
+  height: var(--dash-scrollbar-size);
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--dash-scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--dash-scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--dash-scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Opt-out: sidebar nav, horizontal carousels that must stay chrome-free */
+.dash-scrollbar--hidden,
+.dashboard-nav {
+  scrollbar-width: none;
+}
+
+.dash-scrollbar--hidden::-webkit-scrollbar,
+.dashboard-nav::-webkit-scrollbar {
+  display: none;
+}

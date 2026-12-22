@@ -1,0 +1,133 @@
+/* ─── Overlay / drawer / modal motion ─── */
+:root {
+  --dash-overlay-duration: 240ms;
+  --dash-overlay-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes dash-overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dash-overlay-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dash-drawer-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes dash-drawer-slide-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes dash-panel-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dash-panel-rise-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes dash-popup-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dash-popup-rise-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.dash-overlay-motion {
+  animation: dash-overlay-fade-in var(--dash-overlay-duration) var(--dash-overlay-ease) both;
+}
+
+.dash-overlay-motion--closing {
+  animation: dash-overlay-fade-out var(--dash-overlay-duration) var(--dash-overlay-ease) both;
+  pointer-events: none;
+}
+
+.dash-drawer-motion {
+  animation: dash-drawer-slide-in calc(var(--dash-overlay-duration) + 40ms) var(--dash-overlay-ease)
+    both;
+}
+
+.dash-drawer-motion--closing {
+  animation: dash-drawer-slide-out var(--dash-overlay-duration) var(--dash-overlay-ease) both;
+}
+
+.dash-panel-motion {
+  animation: dash-panel-rise-in var(--dash-overlay-duration) var(--dash-overlay-ease) both;
+}
+
+.dash-panel-motion--closing {
+  animation: dash-panel-rise-out var(--dash-overlay-duration) var(--dash-overlay-ease) both;
+}
+
+.dash-popup-motion {
+  animation: dash-popup-rise-in 200ms var(--dash-overlay-ease) both;
+}
+
+.dash-popup-motion--closing {
+  animation: dash-popup-rise-out 180ms var(--dash-overlay-ease) both;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-overlay-motion,
+  .dash-overlay-motion--closing,
+  .dash-drawer-motion,
+  .dash-drawer-motion--closing,
+  .dash-panel-motion,
+  .dash-panel-motion--closing,
+  .dash-popup-motion,
+  .dash-popup-motion--closing {
+    animation: none !important;
+  }
+}

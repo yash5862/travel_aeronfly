@@ -1,0 +1,10 @@
+.travel-plain-list {
+  margin: 0 0 1.25rem;
+  padding-left: 1.1rem;
+  color: var(--dash-text, var(--wl-text));
+  font-size: 0.88rem;
+}
+
+.travel-plain-list li {
+  margin: 0.25rem 0;
+}

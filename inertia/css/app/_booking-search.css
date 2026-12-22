@@ -1,0 +1,246 @@
+.booking-search {
+  display: grid;
+  gap: 1rem;
+}
+
+.booking-tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.booking-tabs__tab {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--dash-border, var(--wl-border));
+  color: var(--dash-muted, var(--wl-text-muted));
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.booking-tabs__tab.is-active {
+  background: var(--wl-primary, var(--dash-accent));
+  border-color: var(--wl-primary, var(--dash-accent));
+  color: var(--wl-on-primary, var(--dash-surface));
+}
+
+.booking-widget {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--dash-border, var(--wl-border));
+  border-radius: 16px;
+  background: var(--dash-surface, var(--wl-surface));
+}
+
+.booking-widget__row {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.booking-widget__row--route {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+}
+
+.booking-widget__row--meta {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.booking-widget__row--hotel {
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 0.8fr)) minmax(0, 1fr);
+}
+
+.booking-widget__row--bus {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: end;
+}
+
+.booking-swap {
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-bottom: 0.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--dash-border, var(--wl-border));
+  background: var(--dash-bg, var(--wl-bg));
+  color: var(--dash-text, var(--wl-text));
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.booking-suggest,
+.booking-date,
+.booking-travellers {
+  position: relative;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.booking-nationality {
+  max-width: 8rem;
+}
+
+.booking-suggest__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--dash-muted, var(--wl-text-muted));
+}
+
+.booking-suggest__input,
+.booking-travellers__button {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--dash-border, var(--wl-border));
+  border-radius: 12px;
+  background: var(--dash-bg, var(--wl-bg));
+  color: var(--dash-text, var(--wl-text));
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.booking-suggest__code {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--wl-primary, var(--dash-accent));
+}
+
+.booking-suggest__list {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.3rem);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  max-height: 18rem;
+  overflow: auto;
+  border: 1px solid var(--dash-border, var(--wl-border));
+  border-radius: 12px;
+  background: var(--dash-surface, var(--wl-surface));
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--dash-text, var(--wl-text)) 12%, transparent);
+}
+
+.booking-suggest__option {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.booking-suggest__option.is-active,
+.booking-suggest__option:hover {
+  background: var(--wl-primary-soft, var(--dash-hover));
+}
+
+.booking-suggest__option strong,
+.booking-travellers__row strong {
+  display: block;
+  color: var(--dash-text, var(--wl-text));
+}
+
+.booking-suggest__option small,
+.booking-travellers__row small,
+.booking-suggest__empty {
+  color: var(--dash-muted, var(--wl-text-muted));
+  font-size: 0.78rem;
+}
+
+.booking-suggest__option em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--wl-primary, var(--dash-accent));
+}
+
+.booking-suggest__empty {
+  padding: 0.7rem;
+}
+
+.booking-trip {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.booking-trip__option {
+  border: 1px solid var(--dash-border, var(--wl-border));
+  background: transparent;
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.booking-trip__option.is-active {
+  background: var(--wl-primary-soft, var(--dash-hover));
+  border-color: var(--wl-primary, var(--dash-accent));
+  color: var(--wl-primary, var(--dash-accent));
+}
+
+.booking-travellers__panel {
+  position: absolute;
+  z-index: 21;
+  top: calc(100% + 0.3rem);
+  right: 0;
+  width: min(22rem, 80vw);
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid var(--dash-border, var(--wl-border));
+  border-radius: 12px;
+  background: var(--dash-surface, var(--wl-surface));
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--dash-text, var(--wl-text)) 12%, transparent);
+}
+
+.booking-travellers__row,
+.booking-travellers__stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.booking-travellers__stepper button {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--dash-border, var(--wl-border));
+  background: var(--dash-bg, var(--wl-bg));
+  cursor: pointer;
+}
+
+.booking-widget__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.booking-widget__actions .dash-btn {
+  min-width: 10rem;
+  min-height: 2.8rem;
+}
+
+@media (max-width: 900px) {
+  .booking-widget__row--route,
+  .booking-widget__row--meta,
+  .booking-widget__row--hotel,
+  .booking-widget__row--bus {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-swap {
+    justify-self: center;
+  }
+}

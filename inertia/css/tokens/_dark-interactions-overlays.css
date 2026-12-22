@@ -1,0 +1,66 @@
+:root[data-color-scheme='dark'] {
+  /* Ledger balance card */
+  .wallet-balance-card--balance {
+    --wallet-card-soft: color-mix(in srgb, var(--wl-primary) 14%, var(--dash-surface));
+    --wallet-card-border: color-mix(in srgb, var(--wl-primary) 36%, var(--dash-border));
+  }
+
+  .wallet-balance-card--available {
+    --wallet-card-soft: var(--dash-success-tint-bg);
+    --wallet-card-border: var(--dash-success-tint-border);
+  }
+
+  .wallet-balance-card--locked {
+    --wallet-card-soft: var(--dash-danger-tint-bg);
+    --wallet-card-border: var(--dash-danger-tint-border);
+  }
+
+  .wallet-balance-card__label {
+    color: var(--dash-muted);
+  }
+
+  .wallet-balance-card--balance .wallet-balance-card__value {
+    color: color-mix(in srgb, var(--wl-primary) 70%, var(--dash-text));
+  }
+
+  .wallet-balance-card--available .wallet-balance-card__value {
+    color: var(--dash-success-tint-text);
+  }
+
+  .wallet-balance-card--locked .wallet-balance-card__value {
+    color: var(--dash-danger-tint-text);
+  }
+
+  .account-ledger-balance-card__load-icon {
+    background: var(--dash-surface);
+    border-color: color-mix(in srgb, var(--wl-success) 45%, var(--dash-border));
+    color: var(--wl-status-success-text);
+  }
+
+  .account-ledger-balance-card__load-icon:hover {
+    background: color-mix(in srgb, var(--wl-success) 22%, var(--dash-surface));
+    border-color: color-mix(in srgb, var(--wl-success) 55%, var(--dash-border));
+    color: var(--wl-status-success-text);
+  }
+
+  /* Sidebar parent with active child — avoid blue-on-blue */
+  .dashboard-nav__link--active-summary,
+  .dashboard-nav__link--active-summary:hover {
+    background: var(--dash-nav-parent-active-bg);
+    color: var(--dash-nav-parent-active-text);
+  }
+
+  .dashboard-nav__link--active-summary .dashboard-nav__chev,
+  .dashboard-nav__link--active-summary svg {
+    color: var(--dash-nav-parent-active-text);
+  }
+
+  .auth-form__input {
+    background: var(--wl-surface);
+    color: var(--wl-text);
+  }
+
+  .auth-form__input:focus {
+    box-shadow: 0 0 0 3px var(--wl-primary-soft);
+  }
+}

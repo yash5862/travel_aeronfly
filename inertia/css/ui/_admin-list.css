@@ -1,0 +1,129 @@
+/* ─── Admin list page ─── */
+.admin-list-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.admin-list-page.dash-scroll-page .admin-list-page__body {
+  flex: 1 1 0%;
+  min-height: 0;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: block;
+}
+
+.admin-list-page__body:has(.dash-scroll-page__fill) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-list-page.dash-scroll-page .admin-list-page__body:has(.dash-scroll-page__table-pane) {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-list-page.dash-scroll-page .admin-list-page__body:has(.dash-scroll-page__fill) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-list-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.admin-list-page__title {
+  font-size: var(--dash-fs-title, 1rem);
+  font-weight: 700;
+  color: var(--dash-text);
+  margin: 0;
+}
+
+.admin-list-page__count {
+  font-size: var(--dash-fs-meta, 0.68rem);
+  font-weight: 500;
+  color: var(--dash-muted);
+  background: var(--wl-muted-surface, #f3f4f6);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+}
+
+.admin-list-page__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.admin-list-page__actions--stack {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.dash-info-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--wl-accent-border, #93c5fd);
+  border-radius: var(--dash-radius, 8px);
+  background: var(--wl-primary-soft, #dbeafe);
+  color: var(--dash-text);
+  font-size: var(--dash-fs-label, 0.72rem);
+  line-height: 1.4;
+}
+
+.dash-info-bar p {
+  margin: 0;
+}
+
+.dash-info-bar a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.dash-info-bar__icon {
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--dash-primary);
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+.dash-info-bar--warning {
+  border-color: #fcd34d;
+  background: #fef3c7;
+}
+
+.dash-info-bar--warning .dash-info-bar__icon {
+  color: #b45309;
+}
+
+@media (max-width: 900px) {
+  .admin-list-page,
+  .admin-list-page.dash-scroll-page .admin-list-page__body,
+  .admin-list-page__body:has(.dash-scroll-page__fill),
+  .admin-list-page.dash-scroll-page .admin-list-page__body:has(.dash-scroll-page__fill) {
+    flex: none;
+    min-height: auto;
+    max-height: none;
+    height: auto;
+    overflow: visible;
+  }
+}

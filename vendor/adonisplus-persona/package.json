@@ -1,0 +1,174 @@
+{
+  "name": "@adonisplus/persona",
+  "description": "",
+  "version": "0.2.11",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "private": true,
+  "type": "module",
+  "files": [
+    "build",
+    "!build/bin",
+    "!build/tests"
+  ],
+  "main": "build/index.js",
+  "exports": {
+    ".": "./build/index.js",
+    "./email": "./build/modules/email_management/main.js",
+    "./email/types": "./build/modules/email_management/types.js",
+    "./password": "./build/modules/password_management/main.js",
+    "./password/types": "./build/modules/password_management/types.js",
+    "./totp": "./build/modules/totp_management/main.js",
+    "./totp/types": "./build/modules/totp_management/types.js",
+    "./social": "./build/modules/social_identity/main.js",
+    "./social/types": "./build/modules/social_identity/types.js"
+  },
+  "scripts": {
+    "pretest": "npm run lint",
+    "test": "c8 npm run quick:test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "precompile": "npm run lint",
+    "compile": "tsdown && tsc --emitDeclarationOnly --declaration",
+    "build": "npm run compile",
+    "version": "npm run build",
+    "prepublishOnly": "npm run build",
+    "release": "release-it",
+    "test:sqlite": "cross-env DB=sqlite node --enable-source-maps --import=@poppinss/ts-exec ./bin/test.js",
+    "test:mysql": "cross-env DB=mysql node --enable-source-maps --import=@poppinss/ts-exec ./bin/test.js",
+    "test:mssql": "cross-env DB=mssql node --enable-source-maps --import=@poppinss/ts-exec ./bin/test.js",
+    "test:pg": "cross-env DB=pg node --enable-source-maps --import=@poppinss/ts-exec ./bin/test.js",
+    "quick:test": "node --import=@poppinss/ts-exec --enable-source-maps bin/test.ts"
+  },
+  "devDependencies": {
+    "@adonisjs/ally": "^6.3.0",
+    "@adonisjs/core": "^7.3.3",
+    "@adonisjs/eslint-config": "^3.0.0",
+    "@adonisjs/i18n": "^3.0.0",
+    "@adonisjs/lucid": "^22.4.2",
+    "@adonisjs/prettier-config": "^1.4.5",
+    "@adonisjs/session": "^8.1.0",
+    "@adonisjs/tsconfig": "^2.0.0",
+    "@japa/assert": "^4.2.0",
+    "@japa/expect-type": "^2.0.4",
+    "@japa/file-system": "^3.0.0",
+    "@japa/runner": "^5.3.0",
+    "@poppinss/ts-exec": "^1.4.4",
+    "@release-it/conventional-changelog": "^11.0.0",
+    "@types/node": "^25.9.1",
+    "@types/qrcode": "^1.5.6",
+    "c8": "^11.0.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.4.2",
+    "eslint": "^10.4.0",
+    "luxon": "^3.7.2",
+    "mysql2": "^3.22.3",
+    "otpauth": "^9.5.1",
+    "pg": "^8.21.0",
+    "prettier": "^3.8.3",
+    "qrcode": "^1.5.4",
+    "release-it": "^20.0.1",
+    "sqlite3": "^6.0.1",
+    "tedious": "^19.2.1",
+    "timekeeper": "^2.3.1",
+    "tsdown": "^0.22.0",
+    "typescript": "^6.0.3"
+  },
+  "peerDependencies": {
+    "@adonisjs/core": "^7.0.0",
+    "@adonisjs/ally": "^6.0.0",
+    "@adonisjs/i18n": "^3.0.0",
+    "@adonisjs/session": "^8.0.0",
+    "@adonisjs/lucid": "^22.0.0",
+    "otpauth": "^9.5.0",
+    "qrcode": "^1.5.4"
+  },
+  "peerDependenciesMeta": {
+    "@adonisjs/ally": {
+      "optional": true
+    },
+    "@adonisjs/session": {
+      "optional": true
+    },
+    "@adonisjs/i18n": {
+      "optional": true
+    },
+    "otpauth": {
+      "optional": true
+    },
+    "qrcode": {
+      "optional": true
+    }
+  },
+  "homepage": "https://github.com/adonisplus/kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adonisplus/kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/adonisplus/kit/issues"
+  },
+  "author": "Harminder Virk <virk@adonisjs.com>",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "tsdown": {
+    "entry": [
+      "index.ts",
+      "modules/email_management/main.ts",
+      "modules/email_management/types.ts",
+      "modules/password_management/main.ts",
+      "modules/password_management/types.ts",
+      "modules/totp_management/main.ts",
+      "modules/totp_management/types.ts",
+      "modules/social_identity/main.ts",
+      "modules/social_identity/types.ts"
+    ],
+    "outDir": "./build",
+    "clean": true,
+    "format": "esm",
+    "minify": "dce-only",
+    "fixedExtension": false,
+    "dts": false,
+    "treeshake": false,
+    "sourcemaps": false,
+    "target": "esnext"
+  },
+  "release-it": {
+    "git": {
+      "requireCleanWorkingDir": true,
+      "requireUpstream": true,
+      "commitMessage": "chore(release): ${version}",
+      "tagAnnotation": "v${version}",
+      "push": true,
+      "tagName": "v${version}"
+    },
+    "github": {
+      "release": true
+    },
+    "npm": {
+      "publish": true,
+      "skipChecks": true
+    },
+    "plugins": {
+      "@release-it/conventional-changelog": {
+        "preset": {
+          "name": "angular"
+        }
+      }
+    }
+  },
+  "c8": {
+    "reporter": [
+      "text",
+      "html"
+    ],
+    "exclude": [
+      "tests/**"
+    ]
+  },
+  "prettier": "@adonisjs/prettier-config"
+}

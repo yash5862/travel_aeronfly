@@ -1,0 +1,35 @@
+/**
+ * Light theme primitives (default).
+ * Brand colors can be overridden at runtime via ThemeStyle (.env → Inertia).
+ */
+:root {
+  --wl-font: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --wl-text: #0f172a;
+  --wl-text-muted: #64748b;
+  --wl-border: #e2e8f0;
+  --wl-primary: #3b82f6;
+  --wl-primary-strong: #2563eb;
+  --wl-primary-soft: #dbeafe;
+  --wl-surface: #ffffff;
+  --wl-page-bg: #f1f5f9;
+  --wl-radius: 8px;
+  --wl-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  --wl-shadow-hover: 0 4px 12px rgb(59 130 246 / 0.15);
+  --wl-muted-surface: #f8fafc;
+  --wl-accent-border: #93c5fd;
+  --wl-ink: #0f172a;
+  --wl-ink-soft: #334155;
+  --wl-downline: #ea580c;
+  --wl-downline-strong: #c2410c;
+  --wl-success: #16a34a;
+  --wl-success-strong: #15803d;
+
+  --wl-danger: #dc2626;
+  --wl-danger-soft: #fee2e2;
+  --wl-warning: #ca8a04;
+  --wl-warning-soft: #fef9c3;
+
+  --wl-overlay-backdrop: rgb(15 23 42 / 0.45);
+  --wl-elevated-surface: #ffffff;
+}

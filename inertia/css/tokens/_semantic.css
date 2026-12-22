@@ -1,0 +1,60 @@
+/* Semantic aliases — components should prefer these over raw primitives */
+:root {
+  --dash-primary: var(--wl-primary);
+  --dash-primary-hover: var(--wl-primary-strong);
+  --dash-surface: var(--wl-surface);
+  --dash-page-bg: var(--wl-page-bg);
+  --dash-border: var(--wl-border);
+  --dash-text: var(--wl-text);
+  --dash-muted: var(--wl-text-muted);
+  --dash-radius: var(--wl-radius);
+  --dash-shadow: var(--wl-shadow);
+
+  --dash-surface-elevated: var(--wl-elevated-surface);
+  --dash-surface-inset: var(--wl-muted-surface);
+  --dash-input-bg: var(--wl-surface);
+  --dash-input-border: var(--wl-border);
+  --dash-table-header-bg: var(--wl-muted-surface);
+  --dash-table-row-hover: var(--wl-primary-soft);
+  --dash-card-bg: var(--wl-surface);
+  --dash-overlay-surface: var(--wl-elevated-surface);
+  --dash-border-subtle: color-mix(in srgb, var(--wl-border) 70%, transparent);
+  --dash-text-on-primary: #ffffff;
+  --dash-focus-ring: var(--wl-primary-soft);
+  --dash-chip-bg: color-mix(in srgb, var(--wl-border) 38%, var(--wl-surface));
+
+  /* Dialogs, drawers, close controls */
+  --dash-divider: color-mix(in srgb, var(--wl-border) 55%, transparent);
+  --dash-close-color: #94a3b8;
+  --dash-close-hover: var(--wl-text);
+
+  /* Button variants (secondary / soft) */
+  --dash-btn-secondary-bg: var(--wl-muted-surface);
+  --dash-btn-secondary-hover-bg: var(--wl-primary-soft);
+  --dash-btn-soft-bg: var(--wl-primary-soft);
+  --dash-btn-soft-border: var(--wl-accent-border);
+  --dash-btn-soft-hover-bg: color-mix(in srgb, var(--wl-primary) 18%, var(--wl-surface));
+  --dash-btn-soft-hover-border: var(--wl-primary);
+
+  /* Section accent labels (permission drawer, etc.) */
+  --dash-accent-purple: #7c3aed;
+  --dash-accent-purple-text: #6d28d9;
+  --dash-accent-amber-text: #b45309;
+
+  /* Tinted surfaces (wallet tabs, balance chips) */
+  --dash-success-tint-bg: color-mix(in srgb, var(--wl-success) 10%, var(--wl-surface));
+  --dash-success-tint-border: color-mix(in srgb, var(--wl-success) 32%, var(--wl-border));
+  --dash-success-tint-text: var(--wl-success-strong);
+  --dash-danger-tint-bg: color-mix(in srgb, var(--wl-danger) 10%, var(--wl-surface));
+  --dash-danger-tint-border: color-mix(in srgb, var(--wl-danger) 32%, var(--wl-border));
+  --dash-danger-tint-text: #b91c1c;
+  --dash-warning-tint-bg: color-mix(in srgb, var(--wl-warning) 10%, var(--wl-surface));
+  --dash-warning-tint-border: color-mix(in srgb, var(--wl-warning) 32%, var(--wl-border));
+  --dash-warning-tint-text: #c2410c;
+  --dash-info-tint-bg: var(--wl-status-info-bg);
+  --dash-info-tint-border: color-mix(in srgb, var(--wl-primary) 35%, var(--wl-border));
+
+  /* Sidebar: parent open with active child */
+  --dash-nav-parent-active-bg: var(--wl-primary-soft);
+  --dash-nav-parent-active-text: var(--wl-primary);
+}

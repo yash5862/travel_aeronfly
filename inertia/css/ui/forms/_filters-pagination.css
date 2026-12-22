@@ -1,0 +1,104 @@
+.dash-permission-item__key {
+  display: block;
+  font-size: var(--dash-fs-label, 0.72rem);
+  font-weight: 600;
+  color: var(--dash-text);
+}
+
+.dash-permission-item__desc {
+  display: block;
+  font-size: var(--dash-fs-caption, 0.65rem);
+  color: var(--dash-muted);
+  margin-top: 0.1rem;
+}
+
+.dash-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.dash-filter-select,
+.dash-filter-input {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--dash-border, #e2e8f0);
+  border-radius: 6px;
+  background: var(--dash-surface, #fff);
+  color: var(--dash-text, #1e293b);
+}
+
+.dash-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  background: var(--wl-status-neutral-bg, #f1f5f9);
+  color: var(--wl-status-neutral-text, #475569);
+  text-transform: capitalize;
+}
+
+.dash-pagination {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dash-pagination__size {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-right: 0.35rem;
+}
+
+.dash-pagination__size-label {
+  font-size: 0.7rem;
+  color: var(--dash-muted, #64748b);
+}
+
+.dash-pagination__size-select {
+  font-size: 0.72rem;
+  padding: 0.28rem 0.45rem;
+  border: 1px solid var(--dash-border, #e2e8f0);
+  border-radius: 4px;
+  background: var(--dash-surface, #fff);
+  color: var(--dash-text, #1e293b);
+}
+
+.dash-pagination__btn {
+  font-size: 0.72rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--dash-border, #e2e8f0);
+  border-radius: 4px;
+  background: var(--dash-surface, #fff);
+  cursor: pointer;
+}
+
+.dash-pagination__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.dash-pagination__btn--active {
+  background: var(--dash-primary, #2563eb);
+  color: #fff;
+  border-color: var(--dash-primary, #2563eb);
+}
+
+.dash-btn-group {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.dash-btn--sm {
+  font-size: 0.7rem;
+  padding: 0.3rem 0.7rem;
+}

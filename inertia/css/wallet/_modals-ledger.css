@@ -1,0 +1,312 @@
+/* Account ledger table — CA / bank-style columns */
+.account-ledger-table .admin-table th,
+.account-ledger-table .admin-table td {
+  vertical-align: top;
+}
+
+.account-ledger-table .admin-table th:nth-child(n + 5),
+.account-ledger-table .admin-table td:nth-child(n + 5) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.account-ledger-amount {
+  display: block;
+  font-weight: 600;
+  color: var(--dash-text, #0f172a);
+  white-space: nowrap;
+}
+
+.account-ledger-amount--empty {
+  font-weight: 400;
+  color: var(--dash-muted, #94a3b8);
+}
+
+.account-ledger-amount--credit {
+  color: var(--dash-success, #059669);
+}
+
+.account-ledger-amount--debit {
+  color: var(--dash-danger, #dc2626);
+}
+
+.account-ledger-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.account-ledger-details .wallet-txn-badge {
+  width: fit-content;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.account-ledger-details__desc {
+  font-size: 0.8125rem;
+  color: var(--dash-muted, #64748b);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 14rem;
+}
+
+.account-ledger-page .dash-scroll-page__body.wallet-page__scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: block;
+}
+
+.account-ledger-page .wallet-page__transactions {
+  margin-top: 0.75rem;
+}
+
+.account-ledger-page .wallet-page__table-wrap > .admin-table-wrap,
+.account-ledger-page .wallet-page__table-wrap > .admin-table-empty {
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.account-ledger-table .admin-table {
+  min-width: 56rem;
+}
+
+.account-ledger-section__head {
+  flex-shrink: 0;
+}
+
+.account-ledger-section__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  padding-inline-end: 0.15rem;
+}
+
+.account-ledger-export {
+  position: relative;
+}
+
+.account-ledger-export__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.account-ledger-export__panel {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  z-index: 20;
+  min-width: 11rem;
+  padding: 0.35rem;
+  border: 1px solid var(--dash-border);
+  border-radius: var(--dash-radius, 8px);
+  background: var(--dash-surface);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}
+
+.account-ledger-export__item {
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dash-text);
+  font: inherit;
+  font-size: var(--dash-fs-body, 0.8rem);
+  text-align: left;
+  cursor: pointer;
+}
+
+.account-ledger-export__item:hover:not(:disabled) {
+  background: var(--wl-primary-soft);
+  color: var(--dash-primary);
+}
+
+.account-ledger-export__item-wrap {
+  display: block;
+  cursor: not-allowed;
+}
+
+.account-ledger-export__item--disabled,
+.account-ledger-export__item--disabled:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.account-ledger-section__pagination {
+  margin: 0;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.account-ledger-section__actions .account-ledger-export {
+  flex-shrink: 0;
+}
+
+.account-ledger-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.account-ledger-filters__search-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.account-ledger-filters__search-row .report-filters__group {
+  min-width: 0;
+}
+
+.account-ledger-filters__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.account-ledger-filters__meta-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.account-ledger-filters__group--compact {
+  min-width: 8.5rem;
+  width: 9.5rem;
+  flex-shrink: 0;
+}
+
+.report-filters__amount-words {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--dash-text);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.account-ledger-filters__group--date {
+  min-width: 9.5rem;
+  width: 10.5rem;
+  flex-shrink: 0;
+}
+
+.account-ledger-filters__actions {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.account-ledger-balance-card {
+  margin-top: 0.25rem;
+}
+
+.account-ledger-page .wallet-txn-filters {
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 960px) {
+  .account-ledger-filters__search-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .account-ledger-filters__search-row .report-filters__group:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .account-ledger-filters__search-row {
+    grid-template-columns: 1fr;
+  }
+
+  .account-ledger-filters__search-row .report-filters__group:last-child {
+    grid-column: auto;
+  }
+
+  .account-ledger-filters__group--compact,
+  .account-ledger-filters__group--date {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .account-ledger-filters__meta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .account-ledger-filters__actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .account-ledger-section__head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .account-ledger-section__actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 0.65rem;
+    padding-inline-end: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .account-ledger-filters .report-filters__group {
+    min-width: 0;
+  }
+}
+
+.members-ledger-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.members-ledger-header__title {
+  margin: 0;
+  font-size: var(--dash-fs-title);
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.members-ledger-header__meta {
+  margin: 0.25rem 0 0;
+  font-size: var(--dash-fs-label);
+  color: #64748b;
+}
+
+.members-ledger-lookup__hint {
+  margin: 0 0 1rem;
+}
+
+.members-ledger-lookup__search {
+  max-width: 32rem;
+}
+
+.wallet-modal__ledger-link-wrap {
+  margin-top: 0.65rem;
+}

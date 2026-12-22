@@ -1,0 +1,19 @@
+/*
+ * Global stacking scale (portaled overlays + shell chrome).
+ * Lower bands: in-page UI. Upper bands: body-level overlays only.
+ */
+:root {
+  --z-local-dropdown: 15;
+  --z-sticky: 20;
+  --z-sidebar: 100;
+  --z-topbar: 200;
+  --z-topbar-menu: 210;
+  --z-mobile-nav-backdrop: 250;
+  --z-mobile-nav: 260;
+  --z-overlay: 1000;
+  --z-popover: 1010;
+  --z-drawer: 1020;
+  --z-modal: 1030;
+  --z-modal-raised: 1040;
+  --z-toast: 1100;
+}

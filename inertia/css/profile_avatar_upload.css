@@ -1,0 +1,48 @@
+.profile-avatar-upload {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.profile-avatar-upload__form {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+}
+
+.profile-avatar-upload__input {
+  display: none;
+}
+
+.profile-avatar-upload__btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--dash-surface);
+  background: var(--dash-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: background 0.15s;
+}
+
+.profile-avatar-upload__btn:hover {
+  background: var(--dash-primary-hover);
+}
+
+.profile-avatar-upload__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-avatar-upload--interactive .profile-avatar {
+  cursor: pointer;
+}
+
+.profile-avatar-upload--interactive .profile-avatar--img {
+  cursor: pointer;
+}

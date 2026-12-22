@@ -1,0 +1,28 @@
+/* ─── Compact confirm dialog ─── */
+.dash-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--wl-overlay-backdrop, rgb(15 23 42 / 0.35));
+}
+
+.dash-confirm-overlay--locked {
+  cursor: default;
+}
+
+.dash-confirm {
+  width: min(100%, 22rem);
+  padding: 1rem 1.1rem;
+  border-radius: var(--dash-radius, 8px);
+  background: var(--dash-surface, #fff);
+  border: 1px solid var(--dash-border);
+  box-shadow: 0 12px 32px rgb(15 23 42 / 0.14);
+}
+
+.dash-confirm--wide {
+  width: min(100%, 48rem);
+}

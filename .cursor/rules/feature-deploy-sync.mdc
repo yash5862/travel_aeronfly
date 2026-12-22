@@ -1,0 +1,19 @@
+---
+description: After a feature that adds permissions or migrations, ship an additive deploy path — never full db:seed on staging/prod
+alwaysApply: true
+---
+
+# Feature deploy sync (Latrix Travel)
+
+When adding permissions, migrations, or system settings:
+
+1. Add a migration for schema or data backfill.
+2. Add permission keys in `start/permissions.ts` and fresh-install grants in `database/seed/core/initial_roles.ts`.
+3. Add additive grants in `database/seed/core/permission_role_grants.ts` for existing databases.
+4. Do **not** put retailer Use key `service.flight` in additive deploy grants. Fresh installs get it from `initial_roles.ts`. Existing databases use the portal or an explicit grant so a deploy cannot undo a role toggle.
+
+Never on staging or production with real data:
+
+- `node ace db:reset:*`
+- `node ace db:seed`
+- demo seeders

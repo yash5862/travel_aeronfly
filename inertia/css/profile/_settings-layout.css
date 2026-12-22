@@ -1,0 +1,101 @@
+/* System settings — use the dashboard width, group cards, stay usable on phones */
+
+.profile-layout.profile-layout--settings {
+  max-width: none;
+  width: 100%;
+  gap: 1rem;
+  /* Keep sidebar + content height to content — blank stretch looks like overlap. */
+  align-items: flex-start;
+}
+
+.profile-layout--settings .profile-content {
+  gap: 1rem;
+  height: auto;
+  min-height: min-content;
+}
+
+.profile-layout--settings .profile-card {
+  padding: 1rem 1.1rem;
+}
+
+/*
+ * Compound selectors beat .profile-form / .profile-content (display:flex)
+ * imported later in profile/index.css — otherwise the 2-col grids never apply.
+ */
+.profile-content.settings-form-grid {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+}
+
+.settings-form-grid > form,
+.settings-form-grid > .profile-form,
+.settings-form-grid > div:has(> form) {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.profile-form.settings-field-grid {
+  display: grid;
+  gap: 0.75rem 1rem;
+  width: 100%;
+}
+
+@media (min-width: 720px) {
+  .profile-form.settings-field-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .settings-field-grid > .profile-form__actions,
+  .settings-field-grid > .settings-field-grid__span,
+  .settings-field-grid > .profile-form__group:has(.form-email-tags) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1100px) {
+  .profile-content.settings-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* start — not stretch — so short cards do not leave a tall blank twin */
+    align-items: start;
+  }
+
+  .settings-form-grid > .settings-card--span,
+  .settings-form-grid > .profile-form__actions {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .profile-layout--settings {
+    flex-direction: column;
+  }
+
+  .profile-layout--settings .profile-sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-self: stretch;
+    gap: 0.3rem;
+    padding: 0.35rem;
+  }
+
+  .profile-layout--settings .profile-sidebar a.profile-sidebar__item,
+  .profile-layout--settings .profile-sidebar button.profile-sidebar__item {
+    width: auto;
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 639px) {
+  .profile-layout--settings .profile-card {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .profile-content.settings-form-grid,
+  .profile-form.settings-field-grid {
+    grid-template-columns: 1fr;
+  }
+}

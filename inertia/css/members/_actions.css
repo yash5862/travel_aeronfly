@@ -1,0 +1,106 @@
+/* Member / staff list — action column button variants */
+.member-row-actions.dash-table-actions {
+  max-width: none;
+}
+
+.member-row-actions .member-action-btn {
+  border: 1px solid transparent;
+}
+
+.member-row-actions .member-action-btn--edit {
+  background: var(--dash-primary);
+  border-color: var(--dash-primary);
+  color: var(--dash-text-on-primary);
+}
+
+.member-row-actions .member-action-btn--edit:hover:not(:disabled) {
+  background: var(--dash-primary-hover);
+  border-color: var(--dash-primary-hover);
+  color: var(--dash-text-on-primary);
+}
+
+.member-row-actions .member-action-btn--wallet {
+  background: var(--dash-success-tint-bg);
+  border-color: var(--dash-success-tint-border);
+  color: var(--dash-success-tint-text);
+}
+
+.member-row-actions .member-action-btn--wallet:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--wl-success) 22%, var(--dash-surface));
+  border-color: color-mix(in srgb, var(--wl-success) 45%, var(--dash-border));
+  color: var(--wl-status-success-text);
+}
+
+.member-row-actions .member-action-btn--permissions {
+  background: color-mix(in srgb, var(--dash-accent-purple) 12%, var(--dash-surface));
+  border-color: color-mix(in srgb, var(--dash-accent-purple) 32%, var(--dash-border));
+  color: var(--dash-accent-purple-text);
+}
+
+.member-row-actions .member-action-btn--permissions:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--dash-accent-purple) 22%, var(--dash-surface));
+  border-color: color-mix(in srgb, var(--dash-accent-purple) 48%, var(--dash-border));
+  color: var(--dash-accent-purple-text);
+}
+
+.member-row-actions .member-action-btn--downline {
+  background: var(--wl-downline, #ea580c);
+  border-color: var(--wl-downline, #ea580c);
+  color: #fff;
+}
+
+.member-row-actions .member-action-btn--downline:hover:not(:disabled) {
+  background: var(--wl-downline-strong, #c2410c);
+  border-color: var(--wl-downline-strong, #c2410c);
+  color: #fff;
+}
+
+.member-row-actions .member-action-btn--downline-summary {
+  background: color-mix(in srgb, var(--wl-primary) 14%, var(--dash-surface));
+  border-color: color-mix(in srgb, var(--wl-primary) 36%, var(--dash-border));
+  color: var(--wl-status-info-text);
+}
+
+.member-row-actions .member-action-btn--downline-summary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--wl-primary) 24%, var(--dash-surface));
+  border-color: color-mix(in srgb, var(--wl-primary) 48%, var(--dash-border));
+  color: var(--wl-status-info-text);
+}
+
+.member-row-actions .member-action-btn--lock {
+  background: var(--dash-warning-tint-bg);
+  border-color: var(--dash-warning-tint-border);
+  color: var(--dash-warning-tint-text);
+}
+
+.member-row-actions .member-action-btn--lock:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--wl-warning) 22%, var(--dash-surface));
+  border-color: color-mix(in srgb, var(--wl-warning) 45%, var(--dash-border));
+  color: var(--wl-status-warning-text);
+}
+
+.member-row-actions .member-action-btn--unlock,
+.member-row-actions .member-action-btn--reactivate {
+  background: var(--dash-success-tint-bg);
+  border-color: var(--dash-success-tint-border);
+  color: var(--dash-success-tint-text);
+}
+
+.member-row-actions .member-action-btn--unlock:hover:not(:disabled),
+.member-row-actions .member-action-btn--reactivate:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--wl-success) 22%, var(--dash-surface));
+  border-color: color-mix(in srgb, var(--wl-success) 45%, var(--dash-border));
+  color: var(--wl-status-success-text);
+}
+
+.member-row-actions .member-action-btn--deactivate {
+  background: var(--dash-danger-tint-bg);
+  border-color: var(--dash-danger-tint-border);
+  color: var(--dash-danger-tint-text);
+}
+
+.member-row-actions .member-action-btn--deactivate:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--wl-danger) 22%, var(--dash-surface));
+  border-color: color-mix(in srgb, var(--wl-danger) 45%, var(--dash-border));
+  color: var(--wl-status-danger-text);
+}

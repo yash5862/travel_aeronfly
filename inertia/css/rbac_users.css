@@ -1,0 +1,404 @@
+.rbac-user-stat-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 640px) {
+  .rbac-user-stat-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rbac-user-stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  color: #fff;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition:
+    box-shadow 0.15s,
+    opacity 0.15s,
+    transform 0.15s;
+  position: relative;
+}
+
+.rbac-user-stat-card:not(.rbac-user-stat-card--active) {
+  opacity: 0.78;
+}
+
+.rbac-user-stat-card:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.rbac-user-stat-card--active {
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.35),
+    0 6px 18px rgba(15, 23, 42, 0.22);
+}
+
+.rbac-user-stat-card--active::after {
+  content: 'Selected';
+  position: absolute;
+  top: 0.65rem;
+  right: 0.75rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.rbac-user-stat-card--all {
+  background: #166534;
+}
+
+.rbac-user-stat-card--pending {
+  background: #d97706;
+}
+
+.rbac-user-stat-card--locked {
+  background: #475569;
+}
+
+.rbac-user-stat-card--deactivated {
+  background: #991b1b;
+}
+
+.rbac-user-stat-card--admins {
+  background: #1e40af;
+}
+
+.rbac-user-stat-card__label {
+  font-size: 0.72rem;
+  opacity: 0.85;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rbac-user-stat-card__value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  display: block;
+}
+
+.rbac-user-list-section__title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  color: var(--dash-text, #0f172a);
+}
+
+.rbac-user-list-table-pane {
+  border: 1px solid var(--dash-border, #e2e8f0);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.rbac-user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+
+.rbac-user-status-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.1rem 0.2rem 0.1rem 0.1rem;
+  background: none;
+  color: var(--dash-muted);
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+
+.rbac-user-status-trigger:hover {
+  border-color: var(--dash-border);
+  background: var(--dash-surface-inset);
+  color: var(--dash-text);
+}
+
+.rbac-user-status-trigger__icon {
+  flex-shrink: 0;
+  color: var(--dash-muted);
+  opacity: 0.85;
+  transition:
+    color 0.15s,
+    opacity 0.15s,
+    transform 0.15s;
+}
+
+.admin-table tbody tr:hover .rbac-user-status-trigger__icon {
+  color: var(--dash-primary);
+  opacity: 1;
+}
+
+.rbac-user-status-trigger:hover .rbac-user-status-trigger__icon {
+  color: var(--dash-primary);
+  opacity: 1;
+  transform: translate(1px, -1px);
+}
+
+.rbac-user-status-modal.dash-confirm--wide {
+  width: min(100%, 42rem);
+}
+
+.rbac-user-status-modal__header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--dash-border);
+}
+
+.rbac-user-status-modal__header-info {
+  min-width: 0;
+}
+
+.rbac-user-status-modal__name {
+  margin: 0;
+  font-size: var(--dash-fs-card-title, 0.9rem);
+  font-weight: 600;
+  color: var(--dash-text);
+  line-height: 1.3;
+}
+
+.rbac-user-status-modal__email {
+  margin: 0.15rem 0 0;
+  font-size: var(--dash-fs-meta, 0.68rem);
+  color: var(--dash-muted);
+  word-break: break-word;
+}
+
+.rbac-user-status-modal__section {
+  margin-bottom: 1rem;
+}
+
+.rbac-user-status-modal__section-title {
+  margin: 0 0 0.5rem;
+  font-size: var(--dash-fs-label, 0.72rem);
+  font-weight: 600;
+  color: var(--dash-text);
+}
+
+.rbac-user-status-modal__section-title--inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
+.rbac-user-status-modal__section-meta {
+  font-size: var(--dash-fs-caption, 0.65rem);
+  font-weight: 600;
+  color: var(--dash-muted);
+}
+
+.rbac-user-status-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+@media (max-width: 640px) {
+  .rbac-user-status-checklist {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rbac-user-status-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--dash-border);
+  background: var(--dash-surface);
+}
+
+.rbac-user-status-check--done {
+  border-color: var(--dash-success-tint-border);
+  background: var(--dash-success-tint-bg);
+}
+
+.rbac-user-status-check--pending {
+  border-color: var(--dash-warning-tint-border);
+  background: var(--dash-warning-tint-bg);
+}
+
+.rbac-user-status-check--recommended {
+  border-color: var(--dash-info-tint-border);
+  background: var(--dash-info-tint-bg);
+}
+
+.rbac-user-status-check__icon {
+  flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+.rbac-user-status-check__icon--done {
+  background: var(--wl-status-success-bg);
+  color: var(--wl-status-success-text);
+}
+
+.rbac-user-status-check__icon--pending {
+  background: var(--wl-status-warning-bg);
+  color: var(--wl-status-warning-text);
+}
+
+.rbac-user-status-check__icon--recommended {
+  background: var(--wl-status-info-bg);
+  color: var(--wl-status-info-text);
+}
+
+.rbac-user-status-check__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.rbac-user-status-check__label {
+  font-size: var(--dash-fs-body, 0.8rem);
+  font-weight: 600;
+  color: var(--dash-text);
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.rbac-user-status-check__optional-tag {
+  font-size: var(--dash-fs-overline, 0.62rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  background: var(--wl-status-info-bg);
+  color: var(--wl-status-info-text);
+}
+
+.rbac-user-status-check__detail {
+  font-size: var(--dash-fs-caption, 0.65rem);
+  color: var(--dash-muted);
+}
+
+.rbac-user-status-check--done .rbac-user-status-check__detail {
+  color: color-mix(in srgb, var(--dash-success-tint-text) 65%, var(--dash-muted));
+}
+
+.rbac-user-status-check--pending .rbac-user-status-check__detail {
+  color: color-mix(in srgb, var(--dash-warning-tint-text) 65%, var(--dash-muted));
+}
+
+.rbac-user-status-check--recommended .rbac-user-status-check__detail {
+  color: color-mix(in srgb, var(--wl-status-info-text) 65%, var(--dash-muted));
+}
+
+.rbac-user-status-modal__audit {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.rbac-user-status-modal__audit div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.rbac-user-status-modal__audit dt {
+  margin: 0;
+  font-size: var(--dash-fs-caption, 0.65rem);
+  font-weight: 600;
+  color: var(--dash-muted);
+}
+
+.rbac-user-status-modal__audit dd {
+  margin: 0;
+  font-size: var(--dash-fs-body, 0.8rem);
+  color: var(--dash-text);
+}
+
+.rbac-user-edit-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.rbac-user-edit-identity__info {
+  min-width: 0;
+}
+
+.rbac-user-edit-identity__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: var(--dash-fs-title, 1rem);
+  font-weight: 600;
+  color: var(--dash-text, #0f172a);
+  line-height: 1.3;
+}
+
+.rbac-user-edit-identity__meta {
+  margin: 0.2rem 0 0;
+  font-size: var(--dash-fs-label, 0.72rem);
+  color: var(--dash-text-muted, #64748b);
+}
+
+.rbac-user-role-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--dash-fs-meta, 0.68rem);
+  font-weight: 600;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+.rbac-user-role-tag--staff {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.rbac-user-role-tag--member {
+  background: #f1f5f9;
+  color: #475569;
+}

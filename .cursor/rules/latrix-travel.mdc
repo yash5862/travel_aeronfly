@@ -1,0 +1,15 @@
+---
+description: Latrix Travel project index — same roles, permissions, UI, and wallet rules as bill-app
+alwaysApply: true
+---
+
+# Latrix Travel
+
+Read `.cursor/skills/latrix-travel/SKILL.md` before inventing layout, auth, roles, or money behavior.
+
+- UI, dashboard shell, members, audit, settings, roles, wallet, and profile match bill-app for shared account work.
+- Follow `.cursor/rules/agent-quality-gate.mdc` for product-owner commands and a separate QA pass.
+- Roles and permission keys match bill-app for shared account, member, staff, and admin work.
+- Travel adds flight keys. It does not copy BBPS, payout, QR, POS, or gateway keys.
+- Wallet debit is paise, debit before ticket, hard-fail refund, timeout stays awaiting.
+- Tests, DB assertions, and runtime error pages are required for auth, roles, and money changes.

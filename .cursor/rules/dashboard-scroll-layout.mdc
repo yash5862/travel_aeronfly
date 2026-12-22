@@ -1,0 +1,16 @@
+---
+description: Dashboard scroll/overflow — prevent clipped pay and settings pages
+globs: inertia/css/**/*.css,inertia/pages/**/*.tsx,inertia/components/admin/**/*.tsx,inertia/layouts/dashboard.tsx
+alwaysApply: false
+---
+
+# Dashboard scroll layout
+
+Before changing page shell CSS, read `.cursor/skills/latrix-travel/guides/ui-scroll-layout.md`.
+
+## Hard rules
+
+1. If `.dashboard-content` hides overflow because of `ccbp-page` / `dash-scroll-page` / `report-page` / `admin-list-page` / `pg-page`, the page **must** have an inner scroller with `flex: 1; min-height: 0; overflow-y: auto`.
+2. **Never** override that scroller to `overflow: visible` + `flex: none` while the parent stays `overflow: hidden` (clips CC Bill pay and tall forms).
+3. Settings / form blocks inside `dash-scroll-page__body` stay content-sized (`flex: 0 0 auto`, `min-height: min-content`). Do not stretch them to fill the viewport.
+4. Settings CSS grids use `align-items: start`, not stretch.

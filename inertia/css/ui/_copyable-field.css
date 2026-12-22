@@ -1,0 +1,126 @@
+/* ─── Copyable inline field (tables, modals, detail panels) ─── */
+.report-display-field {
+  min-width: 0;
+}
+
+.copyable-field {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.copyable-field__text {
+  font-family: var(--dash-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  color: var(--dash-text, #0f172a);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copyable-field__prefix {
+  color: var(--dash-muted, #64748b);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+}
+
+.copy-icon-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dash-muted, #64748b);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.copy-icon-btn:hover {
+  color: var(--dash-primary, #2563eb);
+  background: var(--wl-primary-soft, rgba(37, 99, 235, 0.08));
+}
+
+.copy-icon-btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--dash-primary, #2563eb) 35%, transparent);
+  outline-offset: 1px;
+}
+
+.copy-icon-btn--copied {
+  color: var(--dash-success, #059669);
+}
+
+.copy-icon-btn__icon {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.error-page {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 16rem;
+  padding: 2rem 1rem;
+}
+
+.public-main > .error-page {
+  min-height: calc(100vh - 12rem);
+}
+
+.error-page__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 28rem;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--dash-border, #e2e8f0);
+  border-radius: 1rem;
+  background: var(--dash-surface, #fff);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 4%),
+    0 12px 32px rgb(15 23 42 / 6%);
+}
+
+.error-page__code {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dash-primary, #2563eb);
+}
+
+.error-page__title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--dash-text, #0f172a);
+}
+
+.error-page__message {
+  margin: 0;
+  color: var(--dash-muted, #64748b);
+  line-height: 1.5;
+}
+
+.error-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}

@@ -1,0 +1,223 @@
+/* ─── PIN Input (OTP-like 4-digit) ─── */
+.pin-input {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-start;
+}
+
+.pin-input__digit {
+  width: 3rem;
+  height: 3.25rem;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-family: monospace;
+  border: 2px solid var(--dash-border, var(--wl-border, #d1d5db));
+  border-radius: 10px;
+  background: var(--dash-surface, var(--wl-surface, #fff));
+  color: transparent;
+  text-shadow: 0 0 0 var(--dash-text, var(--wl-text, #1f2937));
+  -webkit-text-security: disc;
+  caret-color: var(--dash-primary, var(--wl-primary, #3b82f6));
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    transform 0.1s;
+}
+
+.pin-input__digit:focus {
+  outline: none;
+  border-color: var(--dash-primary, var(--wl-primary, #3b82f6));
+  box-shadow: 0 0 0 3px var(--wl-primary-soft, #dbeafe);
+  transform: scale(1.05);
+}
+
+.pin-input__digit--error {
+  border-color: #dc2626;
+}
+
+.pin-input__digit--error:focus {
+  box-shadow: 0 0 0 3px #fee2e2;
+  transform: scale(1.05);
+}
+
+@keyframes pin-input-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  12% {
+    transform: translateX(-7px);
+  }
+  24% {
+    transform: translateX(7px);
+  }
+  36% {
+    transform: translateX(-6px);
+  }
+  48% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  72% {
+    transform: translateX(4px);
+  }
+  84% {
+    transform: translateX(-2px);
+  }
+}
+
+.pin-input--shake {
+  animation: pin-input-shake 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.pin-input--shake .pin-input__digit,
+.pin-input--invalid .pin-input__digit,
+.pin-input--invalid .pin-input__digit:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.12);
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-input--shake {
+    animation: none;
+  }
+}
+
+.pin-input__digit--visible {
+  color: var(--dash-text, var(--wl-text, #1f2937));
+  text-shadow: none;
+  -webkit-text-security: none;
+}
+
+.pin-input--otp {
+  gap: 0.45rem;
+}
+
+.pin-input--otp .pin-input__digit {
+  width: 2.65rem;
+  height: 3rem;
+  font-size: 1.25rem;
+}
+
+.pin-input--aadhaar {
+  gap: 0.35rem;
+}
+
+.pin-input--aadhaar-rows {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.pin-input__aadhaar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+}
+
+.pin-input__sep--aadhaar-between {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.pin-input--aadhaar-rows .pin-input__digit {
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2.75rem;
+  max-width: none;
+  font-size: 1.05rem;
+}
+
+@media (max-width: 639px) {
+  .pin-input--aadhaar-rows {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    width: 100%;
+  }
+
+  .pin-input__aadhaar-row {
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .pin-input--aadhaar-rows .pin-input__digit {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    max-width: 3.25rem;
+    height: 3rem;
+    font-size: 1.15rem;
+  }
+}
+
+.pin-input--aadhaar .pin-input__digit {
+  width: 2rem;
+  height: 2.75rem;
+  font-size: 1.05rem;
+}
+
+.pin-input--disabled .pin-input__digit {
+  background: var(--wl-muted-surface, #f3f4f6);
+  color: var(--wl-text-muted, #64748b);
+  border-color: var(--wl-border, #e5e7eb);
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+.pin-input--disabled .pin-input__digit:focus {
+  box-shadow: none;
+  border-color: var(--wl-border, #e5e7eb);
+}
+
+.pin-input__sep--aadhaar {
+  line-height: 2.75rem;
+  font-size: 1rem;
+  padding: 0 0.05rem;
+}
+
+.pin-input--pan {
+  gap: 0.3rem;
+}
+
+.pin-input--pan .pin-input__digit,
+.pin-input__digit--pan {
+  width: 1.85rem;
+  height: 2.75rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+}
+
+.pin-input--recovery {
+  flex-wrap: nowrap;
+}
+
+.pin-input__sep {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--dash-muted, #64748b);
+  user-select: none;
+  padding: 0 0.1rem;
+  line-height: 3rem;
+}
+
+@media (max-width: 639px) {
+  .pin-input--aadhaar-rows .pin-input__sep.pin-input__sep--aadhaar-between {
+    display: none;
+  }
+}
+
+.pin-input__digit--recovery {
+  text-transform: lowercase;
+}

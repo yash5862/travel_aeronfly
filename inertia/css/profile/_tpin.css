@@ -1,0 +1,121 @@
+/* ─── Full-screen TPIN setup ─── */
+.tpin-setup-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+  background: var(--wl-page-bg, #f3f4f6);
+}
+
+.tpin-setup-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--wl-surface, #fff);
+  border: 1px solid var(--wl-border, #e5e7eb);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 4px 24px rgb(0 0 0 / 0.06);
+  text-align: center;
+}
+
+.tpin-setup-card__icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  line-height: 1;
+}
+
+.tpin-setup-card__title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--wl-text, #1f2937);
+  margin-bottom: 0.35rem;
+}
+
+.tpin-setup-card__subtitle {
+  font-size: 0.85rem;
+  color: var(--wl-text-muted, #6b7280);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.tpin-setup-card .pin-input {
+  justify-content: center;
+}
+
+.tpin-setup-card .pin-input__digit {
+  width: 3.5rem;
+  height: 3.75rem;
+  font-size: 1.6rem;
+  border-radius: 12px;
+}
+
+.tpin-setup-card .profile-form {
+  text-align: left;
+}
+
+.tpin-setup-card .profile-form__label {
+  color: var(--wl-text, #374151);
+}
+
+.tpin-setup-card .profile-form__error {
+  color: #dc2626;
+}
+
+.tpin-setup-card .profile-form__actions {
+  justify-content: center;
+  padding-top: 0;
+}
+
+.tpin-setup-card .profile-form__btn--primary {
+  background: var(--wl-primary, #3b82f6);
+  color: #fff;
+  height: 2.75rem;
+  font-size: 0.9rem;
+  border-radius: 10px;
+}
+
+.tpin-setup-card .profile-form__btn--primary:hover:not(:disabled) {
+  background: var(--wl-primary-strong, #2563eb);
+  box-shadow: 0 4px 14px rgb(59 130 246 / 0.3);
+}
+
+.tpin-setup-card .profile-form__btn--primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-mobile-otp-hint {
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .profile-layout {
+    flex-direction: column;
+  }
+
+  .profile-sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .profile-form__row {
+    flex-direction: column;
+  }
+
+  .profile-form__row--location {
+    grid-template-columns: 1fr;
+  }
+
+  .pin-input__digit {
+    width: 2.5rem;
+    height: 2.75rem;
+    font-size: 1.2rem;
+  }
+
+  .tpin-setup-card {
+    padding: 2rem 1.5rem;
+  }
+}

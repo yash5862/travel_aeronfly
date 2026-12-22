@@ -1,0 +1,262 @@
+/* ─── Avatar badge ─── */
+.members-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--wl-primary-soft, #dbeafe);
+  color: var(--dash-primary);
+  font-size: var(--dash-fs-btn-inline, 0.68rem);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.members-avatar--lg {
+  width: 2.8rem;
+  height: 2.8rem;
+  font-size: var(--dash-fs-body, 0.8rem);
+}
+
+/* ─── Role badge ─── */
+.members-role-badge,
+.rbac-perm-item__role-badge {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  background: var(--wl-muted-surface, #f3f4f6);
+  color: var(--dash-text);
+  font-size: var(--dash-fs-meta, 0.68rem);
+  font-weight: 500;
+  border: 1px solid var(--dash-border);
+}
+
+.members-status {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: 4px;
+  font-size: var(--dash-fs-meta, 0.68rem);
+  font-weight: 600;
+}
+
+.members-status--active {
+  background: var(--wl-status-success-bg);
+  color: var(--wl-status-success-text);
+}
+
+.members-status--pending {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.members-status--deactivated {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.members-status--locked {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+/* ─── Downline count badge ─── */
+.members-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 10px;
+  background: var(--wl-muted-surface, #f3f4f6);
+  color: var(--dash-muted);
+  font-size: var(--dash-fs-meta, 0.68rem);
+  font-weight: 600;
+  padding: 0 0.3rem;
+}
+
+/* ─── Name cell in table ─── */
+.members-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--dash-fs-body, 0.8rem);
+  color: var(--dash-text);
+}
+
+.members-identity-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.members-identity-cell .members-avatar,
+.members-identity-cell .members-identity-cell__avatar {
+  margin-top: 0.1rem;
+}
+
+.members-identity-cell--readonly .members-identity-cell__avatar {
+  margin-top: 0.05rem;
+}
+
+.members-page .admin-table td {
+  vertical-align: top;
+}
+
+.members-page .admin-table .members-table-col--balance {
+  text-align: left;
+}
+
+.members-page .admin-table .members-table-col--balance .members-wallet-cell--simple {
+  text-align: left;
+}
+
+.members-page .admin-table .members-table-col--commission {
+  min-width: 15rem;
+  max-width: 18rem;
+}
+
+.members-page .admin-table .members-table-col--actions {
+  min-width: 15.5rem;
+  white-space: nowrap;
+}
+
+.members-empty-cell {
+  color: var(--dash-text-muted, #94a3b8);
+  font-size: var(--dash-fs-body, 0.8rem);
+}
+
+.members-empty-cell--no-parent {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--dash-warning-tint-border, #fcd34d);
+  background: var(--dash-warning-tint-bg, #fffbeb);
+  color: var(--wl-status-warning-text, #92400e);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.members-no-parent-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.members-no-parent-cell__hint {
+  color: var(--dash-text-muted, #94a3b8);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.member-details-readonly {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .member-details-readonly {
+    grid-template-columns: 1fr;
+  }
+}
+
+.member-details-readonly__field {
+  margin: 0;
+}
+
+.members-wallet-cell {
+  min-width: 5.5rem;
+}
+
+.members-wallet-cell--simple {
+  text-align: right;
+}
+
+.members-wallet-cell__total-only {
+  font-size: var(--dash-fs-body, 0.8rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--dash-text);
+  line-height: 1.25;
+}
+
+.members-wallet-cell--table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 4px;
+}
+
+.members-wallet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--dash-fs-caption, 0.65rem);
+  line-height: 1.25;
+  background: transparent;
+  border: 1px solid var(--dash-border);
+  border-radius: 4px;
+}
+
+.members-wallet-table th,
+.members-wallet-table td {
+  background: transparent;
+  border: 1px solid var(--dash-border);
+}
+
+/* Nested inside admin-table: undo parent row/cell rules that bleed into the 3×2 grid */
+.admin-table .members-wallet-table th,
+.admin-table .members-wallet-table td {
+  background: transparent;
+  border: 1px solid var(--dash-border);
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.admin-table tbody tr:last-child .members-wallet-table td,
+.admin-table tbody tr:last-child .members-wallet-table th {
+  border-bottom: 1px solid var(--dash-border);
+}
+
+.admin-table tbody tr:hover .members-wallet-table th,
+.admin-table tbody tr:hover .members-wallet-table td {
+  background: transparent;
+}
+
+.admin-table .members-wallet-table .members-wallet-table__label,
+.members-wallet-table__label {
+  padding: 0.3rem 0.55rem 0.3rem 0.6rem;
+  font-weight: 600;
+  font-size: var(--dash-fs-overline, 0.62rem);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--dash-muted);
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: transparent;
+}
+
+.admin-table .members-wallet-table .members-wallet-table__value,
+.members-wallet-table__value {
+  padding: 0.3rem 0.6rem 0.3rem 0.55rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: var(--dash-fs-body, 0.8rem);
+  color: var(--dash-text);
+  text-align: right;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: transparent;
+}
+
+.members-wallet-table__value--locked {
+  color: var(--dash-warning, #d97706);
+}

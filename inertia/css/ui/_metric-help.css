@@ -1,0 +1,78 @@
+.dash-confirm--metric-help {
+  width: min(calc(100vw - 2rem), 34rem);
+}
+
+.metric-help-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dash-muted);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.metric-help-trigger:hover {
+  color: var(--dash-primary);
+  background: color-mix(in srgb, var(--dash-primary) 8%, transparent);
+}
+
+.metric-help-trigger:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--dash-primary) 45%, transparent);
+  outline-offset: 1px;
+}
+
+.metric-help-trigger__icon {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.metric-help-label-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  max-width: 100%;
+}
+
+.metric-help-dl {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.metric-help-dl__row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 8.5rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.metric-help-dl__term {
+  margin: 0;
+  font-size: var(--dash-fs-caption, 0.65rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--dash-muted);
+}
+
+.metric-help-dl__detail {
+  margin: 0;
+  font-size: var(--dash-fs-body, 0.82rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--dash-text);
+}
+
+@media (max-width: 768px) {
+  .metric-help-dl__row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
