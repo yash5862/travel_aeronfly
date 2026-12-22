@@ -29,7 +29,7 @@ Set `AERONFLY_RELAY_SECRET` in the environment before that command. Staging omit
 
 The relay forwards only documented AeronFly HTTPS URLs for flight, hotel, bus, transfer, and insurance. Production URLs stay blocked while `AERONFLY_ALLOW_PRODUCTION` is false.
 
-AeronFly must whitelist the staging IPv4 `217.216.78.36`. The relay cannot succeed until that whitelist includes the staging egress IP. Current staging origin is `https://travel-test.217.216.78.36.sslip.io`.
+AeronFly must whitelist the staging IPv4 `217.216.78.36`. The relay cannot succeed until that whitelist includes the staging egress IP. Staging hostname is `travel.latrixworld.in`. The fallback origin `https://travel-test.217.216.78.36.sslip.io` stays available while that hostname is bound.
 
 ## First staging boot
 

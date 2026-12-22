@@ -29,7 +29,7 @@ node ace deploy:sync --dry-run
 - `HOST` and `APP_URL` also come from the environment.
 - Staging talks to AeronFly UAT only after credentials are resolved from encrypted admin settings or the `AERONFLY_CLIENT_ID` / `AERONFLY_CLIENT_SECRET` env fallback.
 - Staging can host the AeronFly relay. Enable the relay and leave the relay host empty. See [AeronFly relay](./aeronfly-relay.md).
-- Current staging origin is `https://travel-test.217.216.78.36.sslip.io` until a branded hostname is pointed at this server.
+- Staging hostname is `travel.latrixworld.in`. The earlier origin `https://travel-test.217.216.78.36.sslip.io` remains available as a fallback while that hostname is bound.
 - AeronFly must whitelist staging IPv4 `217.216.78.36`.
 - First empty boot uses `node ace staging:bootstrap`. Do not run `db:seed`.
 - Existing databases apply pending migrations with `node ace deploy:sync`. That command has no `--force` flag.
